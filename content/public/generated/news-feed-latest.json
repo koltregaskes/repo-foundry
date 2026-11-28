@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-27T15:06:34.256Z",
+  "generated": "2026-11-28T14:13:20.402Z",
   "site": "Repo Foundry",
   "acquisition": {
     "status": "healthy",
@@ -12,112 +12,112 @@
         "name": "TechCrunch AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-11-27T15:06:34.256Z",
-        "lastSuccessAt": "2026-11-27T15:06:34.256Z"
+        "attemptedAt": "2026-11-28T14:13:20.402Z",
+        "lastSuccessAt": "2026-11-28T14:13:20.402Z"
       },
       {
         "id": "the-verge-ai",
         "name": "The Verge AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-11-27T15:06:34.256Z",
-        "lastSuccessAt": "2026-11-27T15:06:34.256Z"
+        "attemptedAt": "2026-11-28T14:13:20.402Z",
+        "lastSuccessAt": "2026-11-28T14:13:20.402Z"
       },
       {
         "id": "ars-technica-ai",
         "name": "Ars Technica AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-11-27T15:06:34.256Z",
-        "lastSuccessAt": "2026-11-27T15:06:34.256Z"
+        "attemptedAt": "2026-11-28T14:13:20.402Z",
+        "lastSuccessAt": "2026-11-28T14:13:20.402Z"
       },
       {
         "id": "anthropic-news",
         "name": "Anthropic News",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-11-27T15:06:34.256Z",
-        "lastSuccessAt": "2026-11-27T15:06:34.256Z"
+        "attemptedAt": "2026-11-28T14:13:20.402Z",
+        "lastSuccessAt": "2026-11-28T14:13:20.402Z"
       },
       {
         "id": "deepmind-blog",
         "name": "Google DeepMind Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-11-27T15:06:34.256Z",
-        "lastSuccessAt": "2026-11-27T15:06:34.256Z"
+        "attemptedAt": "2026-11-28T14:13:20.402Z",
+        "lastSuccessAt": "2026-11-28T14:13:20.402Z"
       },
       {
         "id": "meta-ai-blog",
         "name": "Meta AI Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-11-27T15:06:34.256Z",
-        "lastSuccessAt": "2026-11-27T15:06:34.256Z"
+        "attemptedAt": "2026-11-28T14:13:20.402Z",
+        "lastSuccessAt": "2026-11-28T14:13:20.402Z"
       },
       {
         "id": "hugging-face-blog",
         "name": "Hugging Face Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-11-27T15:06:34.256Z",
-        "lastSuccessAt": "2026-11-27T15:06:34.256Z"
+        "attemptedAt": "2026-11-28T14:13:20.402Z",
+        "lastSuccessAt": "2026-11-28T14:13:20.402Z"
       },
       {
         "id": "huggingnews",
         "name": "HuggingNews",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-11-27T15:06:34.256Z",
-        "lastSuccessAt": "2026-11-27T15:06:34.256Z"
+        "attemptedAt": "2026-11-28T14:13:20.402Z",
+        "lastSuccessAt": "2026-11-28T14:13:20.402Z"
       },
       {
         "id": "mit-technology-review-ai",
         "name": "MIT Technology Review AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-11-27T15:06:34.256Z",
-        "lastSuccessAt": "2026-11-27T15:06:34.256Z"
+        "attemptedAt": "2026-11-28T14:13:20.402Z",
+        "lastSuccessAt": "2026-11-28T14:13:20.402Z"
       },
       {
         "id": "arxiv-cs-ai",
         "name": "arXiv cs.AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-11-27T15:06:34.256Z",
-        "lastSuccessAt": "2026-11-27T15:06:34.256Z"
+        "attemptedAt": "2026-11-28T14:13:20.402Z",
+        "lastSuccessAt": "2026-11-28T14:13:20.402Z"
       },
       {
         "id": "arxiv-cs-lg",
         "name": "arXiv cs.LG",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-11-27T15:06:34.256Z",
-        "lastSuccessAt": "2026-11-27T15:06:34.256Z"
+        "attemptedAt": "2026-11-28T14:13:20.402Z",
+        "lastSuccessAt": "2026-11-28T14:13:20.402Z"
       },
       {
         "id": "venturebeat-ai",
         "name": "VentureBeat AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-11-27T15:06:34.256Z",
-        "lastSuccessAt": "2026-11-27T15:06:34.256Z"
+        "attemptedAt": "2026-11-28T14:13:20.402Z",
+        "lastSuccessAt": "2026-11-28T14:13:20.402Z"
       },
       {
         "id": "digg-ai",
         "name": "Digg AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-11-27T15:06:34.256Z",
-        "lastSuccessAt": "2026-11-27T15:06:34.256Z"
+        "attemptedAt": "2026-11-28T14:13:20.402Z",
+        "lastSuccessAt": "2026-11-28T14:13:20.402Z"
       },
       {
         "id": "bens-bites",
         "name": "Ben's Bites",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-11-27T15:06:34.256Z",
-        "lastSuccessAt": "2026-11-27T15:06:34.256Z"
+        "attemptedAt": "2026-11-28T14:13:20.402Z",
+        "lastSuccessAt": "2026-11-28T14:13:20.402Z"
       }
     ]
   },
