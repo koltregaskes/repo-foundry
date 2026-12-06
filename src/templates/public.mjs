@@ -1,5 +1,4 @@
-import { PRIVACY_UPDATED, RESOURCE_HOSTS, NAVIGATION_HOSTS } from "../lib/privacy.mjs";
-import { coverageMessage } from "../lib/source-coverage.mjs";
+import { PRIVACY_UPDATED, GOATCOUNTER_SCRIPT_URL, goatCounterHost, NAVIGATION_HOSTS } from "../lib/privacy.mjs";
 import { repositoryClaims } from "../assets/repo-claims.mjs";
 import { CONTACT_EMAIL, absoluteUrl, buildDocument, escapeAttribute, escapeHtml, siteGraph } from "./layout.mjs";
 
@@ -7,14 +6,14 @@ function formatDate(value) {
   const parsed = new Date(value || "");
   return Number.isNaN(parsed.getTime())
     ? "Unknown date"
-    : new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric" }).format(parsed);
+    : new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }).format(parsed);
 }
 
 function formatShortDate(value) {
   const parsed = new Date(value || "");
   return Number.isNaN(parsed.getTime())
     ? "unknown"
-    : new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short" }).format(parsed);
+    : new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "Europe/London" }).format(parsed);
 }
 
 function number(value) {
@@ -101,9 +100,10 @@ function tagsMarkup(tags = []) {
 }
 
 function stat(label, value, detail = "") {
+  if (!(value > 0)) return "";
   return `<article class="stat-card">
     <p class="eyebrow">${escapeHtml(label)}</p>
-    <p class="stat-card__value">${escapeHtml(value)}</p>
+    <p class="stat-card__value">${escapeHtml(number(value))}</p>
     ${detail ? `<p class="stat-card__detail">${escapeHtml(detail)}</p>` : ""}
   </article>`;
 }
@@ -120,6 +120,8 @@ function repoPoster(record) {
 }
 
 function repoCard(record, options = {}) {
+  const claims = repositoryClaims(record);
+  const detail = [claims.status, claims.editorial].filter(Boolean).join(" ");
   const compact = options.compact ? " repo-card--compact" : "";
   const action = options.action || "Open dossier";
   return `<article class="repo-card${compact}" data-category="${escapeAttribute(record.category)}" data-source="${escapeAttribute(record.source)}" data-tags="${escapeAttribute((record.tags || []).join("|"))}">
@@ -127,15 +129,15 @@ function repoCard(record, options = {}) {
     <div class="repo-card__body">
       <div class="repo-card__topline">
         <span class="pill">${escapeHtml(record.category)}</span>
-        <span class="pill pill--soft">${number(record.stars)} stars</span>
+        ${record.stars > 0 ? `<span class="pill pill--soft">${number(record.stars)} stars</span>` : ""}
       </div>
       <h3 class="repo-card__title"><a href="repos/${escapeAttribute(record.slug)}/">${escapeHtml(record.name)}</a></h3>
-      <p class="repo-card__detail">${escapeHtml(repositoryClaims(record).status)} ${escapeHtml(repositoryClaims(record).editorial)}</p>
+      ${detail ? `<p class="repo-card__detail">${escapeHtml(detail)}</p>` : ""}
       <p class="repo-card__summary">${escapeHtml(record.summary)}</p>
       <p class="repo-card__detail"><strong>Why it matters:</strong> ${escapeHtml(record.whyRelevant)}</p>
       <div class="tag-row">${tagsMarkup(record.tags)}</div>
       <div class="repo-card__footer">
-        <span>${escapeHtml(repositoryClaims(record).checked)}</span>
+        ${claims.checked ? `<span>${escapeHtml(claims.checked)}</span>` : ""}
         <a class="text-link" href="repos/${escapeAttribute(record.slug)}/">${escapeHtml(action)}</a>
       </div>
     </div>
@@ -143,6 +145,8 @@ function repoCard(record, options = {}) {
 }
 
 function agentCard(record, index, selected = false) {
+  const claims = repositoryClaims(record);
+  const detail = [claims.status, claims.checked].filter(Boolean).join(" ");
   const role = record.category?.replace(/\b(and|for|the)\b/gi, "").trim() || "Repository";
   return `<article class="agent-card ${selected ? "is-selected" : ""}" data-repo-card>
     <a class="agent-card__link" href="repos/${escapeAttribute(record.slug)}/">
@@ -150,8 +154,8 @@ function agentCard(record, index, selected = false) {
       ${selected ? `<span class="brk brk--tl"></span><span class="brk brk--tr"></span><span class="brk brk--bl"></span><span class="brk brk--br"></span>` : ""}
       <span class="agent-card__name">${escapeHtml(record.name.split("/").pop() || record.name)}</span>
       <span class="agent-card__role">${escapeHtml(role)}</span>
-      <span class="agent-card__role">${escapeHtml(repositoryClaims(record).status)} ${escapeHtml(repositoryClaims(record).checked)}</span>
-      <span class="agent-card__stars">${number(record.stars)} stars</span>
+      ${detail ? `<span class="agent-card__role">${escapeHtml(detail)}</span>` : ""}
+      ${record.stars > 0 ? `<span class="agent-card__stars">${number(record.stars)} stars</span>` : ""}
     </a>
   </article>`;
 }
@@ -160,21 +164,23 @@ function telemetry(siteData, label = "Foundry feed") {
   const sources = new Set(siteData.repos.map((item) => item.sourcePlatform || item.source).filter(Boolean));
   return `<section class="telemetry-bar" aria-label="${escapeAttribute(label)} telemetry">
     <div class="telemetry-bar__label">${liveDotLabel(label)}</div>
-    ${stat("Repos tracked", number(siteData.metrics.totalRepos), "Public-safe records")}
-    ${stat("Featured", number(siteData.metrics.featuredCount), "Curated shortlist")}
-    ${stat("Sources", number(sources.size), "Source hosts")}
-    ${stat("New this week", number(siteData.metrics.newThisWeek), "Not a live counter")}
+    ${stat("Repos tracked", siteData.metrics.totalRepos, "Public-safe records")}
+    ${stat("Featured", siteData.metrics.featuredCount, "Curated shortlist")}
+    ${stat("Sources", sources.size, "Source hosts")}
+    ${stat("New this week", siteData.metrics.newThisWeek, "Not a live counter")}
   </section>`;
 }
 
 function scoreboard(siteData) {
   const items = siteData.repos
+    .filter((repo) => repo.stars > 0)
     .slice(0, 10)
     .map((repo) => `${repo.name} star signal ${number(repo.stars)}`);
   const text = items
     .map((item) => `<span>${escapeHtml(item)}</span>`)
     .join("");
 
+  if (!items.length) return "";
   return `<aside class="scoreboard" aria-label="Repo Foundry scoreboard">
     <span class="scoreboard__label">Scoreboard</span>
     <div class="scoreboard__window">
@@ -202,7 +208,7 @@ function lanePanel(siteData, category) {
   const chips = topTags(items, 3);
 
   return `<a class="lane-panel" href="${escapeAttribute(laneHref(category))}">
-    <span class="lane-panel__count">${escapeHtml(category.count)}</span>
+    ${category.count > 0 ? `<span class="lane-panel__count">${escapeHtml(category.count)}</span>` : ""}
     <span class="lane-panel__label">${escapeHtml(category.shortLabel)}</span>
     <strong>${escapeHtml(category.name)}</strong>
     <span>${escapeHtml(category.description)}</span>
@@ -222,7 +228,7 @@ function newsCard(item) {
   return `<article class="news-card" data-news-item>
     <div class="news-card__meta">
       <span class="pill">${escapeHtml(source)}</span>
-      <span class="pill pill--soft">${escapeHtml(formatDate(item.publishedAt))}</span>
+      <span class="pill pill--soft">${newsTimestamp(item.publishedAt)}</span>
     </div>
     <h3><a href="${escapeAttribute(item.url || "news/")}">${escapeHtml(item.title)}</a></h3>
     <p>${escapeHtml(item.summary)}</p>
@@ -246,15 +252,16 @@ function buildHomeContent(siteData) {
     ...siteData.repos.filter((repo) => repo.slug !== selected?.slug),
   ].filter(Boolean).slice(0, 8);
   const history = siteData.news.slice(0, 4);
+  const selectedClaims = selected ? repositoryClaims(selected) : {};
+  const selectedDetail = [selectedClaims.status, selectedClaims.editorial].filter(Boolean).join(" ");
   const lanes = siteData.categories.map((category) => lanePanel(siteData, category)).join("");
 
   return `
     ${telemetry(siteData, "Loadout online")}
-    <p role="status">${escapeHtml(coverageMessage(siteData.sourceProvenance?.news?.acquisition))}</p>
     <section class="home-loadout" data-reveal>
       <div class="loadout-copy">
         <p class="eyebrow">// loadout</p>
-        <h2>Select your weapon.</h2>
+        <h2>Featured repos</h2>
         <p>Repo Foundry tracks public open-source signals for operators who care about coding agents, automation, command surfaces, and reusable infrastructure.</p>
         <div class="action-row">
           <a class="button-link" href="repos/">Lock in agent</a>
@@ -268,7 +275,7 @@ function buildHomeContent(siteData) {
         <span class="brk brk--tl"></span><span class="brk brk--br"></span>
         <p class="eyebrow">Selected A01</p>
         <h2>${selected ? escapeHtml(selected.name) : "Repo Foundry"}</h2>
-        <p>${selected ? escapeHtml(repositoryClaims(selected).status + " " + repositoryClaims(selected).editorial) : ""}</p>
+        ${selectedDetail ? `<p>${escapeHtml(selectedDetail)}</p>` : ""}
         <p>${selected ? escapeHtml(selected.summary) : escapeHtml(siteData.description)}</p>
         <div class="stat-lines">
           <span><b>HP</b><i class="stat-bar--92"></i></span>
@@ -306,17 +313,31 @@ function buildHomeContent(siteData) {
   `;
 }
 
+const londonTimestamp = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "long", year: "numeric",
+  hour: "2-digit", minute: "2-digit", timeZone: "Europe/London", timeZoneName: "short",
+});
+
+function newsTimestamp(value) {
+  const date = new Date(value || "");
+  if (!Number.isFinite(date.getTime())) return "";
+  return `<time datetime="${date.toISOString()}">${escapeHtml(londonTimestamp.format(date))}</time>`;
+}
+
 function sourceSnapshot(siteData) {
-  const news=siteData.sourceProvenance?.news;
-  const stamp=value=>{const date=new Date(value||'');return Number.isFinite(date.getTime())?'<time datetime="'+date.toISOString()+'">'+escapeHtml(date.toLocaleString('en-GB',{timeZone:'UTC'}))+' UTC</time>':'unknown';};
-  return '<p role="status">'+escapeHtml(coverageMessage(news?.acquisition))+'</p>'+(news?.acquisition?'<ul>'+news.acquisition.sources.map(source=>'<li>'+escapeHtml(source.name)+': '+escapeHtml(source.outcome)+'; last success: '+escapeHtml(source.lastSuccessAt||'unverified')+'</li>').join('')+'</ul>':'')+'<section class="source-panel" aria-label="News source snapshot"><h2 class="eyebrow">Source snapshot</h2><p>Source captured: '+stamp(news?.generatedAt)+'. Latest source item: '+(news?.itemCount===0?'none returned':stamp(news?.newestItemAt))+'.</p><p>These are source dates, not the time this page was rebuilt. This is a snapshot, not a live feed.</p></section>';
+  const captured = newsTimestamp(siteData.sourceProvenance?.news?.generatedAt);
+  if (!captured) return "";
+  const latest = newsTimestamp(siteData.news[0]?.publishedAt);
+  return `<section class="source-panel" aria-label="Source snapshot">
+    <p>Feed updated ${captured}.${latest ? ` Latest item published ${latest}.` : ""}</p>
+  </section>`;
 }
 
 function buildFeedContent(siteData) {
   const highlights = siteData.repos.slice(0, 3).map((repo) => repoCard(repo, { compact: true, action: "Read dossier" })).join("");
   const stories = siteData.news.length
     ? siteData.news.map(newsCard).join("")
-    : `<p class="empty-state">No public release items were returned after article relevance checks. See source coverage above. The repository library remains available.</p>`;
+    : `<p class="empty-state">No public release items were returned. Browse the <a href="repos/">repository library</a>.</p>`;
 
   return `
     ${telemetry(siteData, "Broadcast on-air")}
@@ -576,7 +597,7 @@ export function buildLaneDetailPage(siteData, category, baseHref = "../../") {
     <section class="detail-hero" data-reveal>
       <div class="detail-hero__meta">
         <span class="pill">${escapeHtml(category.name)}</span>
-        <span class="pill pill--soft">${escapeHtml(items.length)} repos</span>
+        ${items.length ? `<span class="pill pill--soft">${escapeHtml(items.length)} repos</span>` : ""}
       </div>
       <h2>${escapeHtml(category.name)}</h2>
       <p>${escapeHtml(category.description)}</p>
@@ -623,18 +644,19 @@ export function buildRepoDetailPage(siteData, repo, baseHref = "../../") {
   const related = siteData.repos.filter((item) => item.slug !== repo.slug && item.category === repo.category).slice(0, 3);
   const currentLane = siteData.categories.find((item) => item.name === repo.category);
   const path = `repos/${repo.slug}/`;
+  const claims = repositoryClaims(repo);
   const content = `
     <section class="detail-hero dossier-hero" data-reveal>
       <div class="detail-hero__meta">
         <span class="pill">${escapeHtml(repo.category)}</span>
-        <span class="pill pill--soft">${number(repo.stars)} stars</span>
+        ${repo.stars > 0 ? `<span class="pill pill--soft">${number(repo.stars)} stars</span>` : ""}
       </div>
       <h2>${escapeHtml(repo.name)}</h2>
-      <p>${escapeHtml(repositoryClaims(repo).status)}</p>
-      <p>${escapeHtml(repositoryClaims(repo).editorial)}</p>
+      ${claims.status ? `<p>${escapeHtml(claims.status)}</p>` : ""}
+      ${claims.editorial ? `<p>${escapeHtml(claims.editorial)}</p>` : ""}
       <p>${escapeHtml(repo.summary)}</p>
-      <p>${escapeHtml(repositoryClaims(repo).licence)}</p>
-      <p>Upstream description snapshot: ${escapeHtml(repo.upstreamDescription ?? "unverified")}</p>
+      ${claims.licence ? `<p>${escapeHtml(claims.licence)}</p>` : ""}
+      ${repo.upstreamDescription ? `<p>Upstream description snapshot: ${escapeHtml(repo.upstreamDescription)}</p>` : ""}
       <div class="tag-row">${tagsMarkup(repo.tags)}</div>
       <div class="action-row">
         ${repo.repoUrl ? `<a class="button-link" href="${escapeAttribute(repo.repoUrl)}">Open repository</a>` : ""}
@@ -653,7 +675,7 @@ export function buildRepoDetailPage(siteData, repo, baseHref = "../../") {
       </article>
       <article class="detail-card">
         <p class="eyebrow">Freshness</p>
-        <p>Added ${escapeHtml(formatDate(repo.addedAt))}. ${escapeHtml(repositoryClaims(repo).checked)} ${escapeHtml(repositoryClaims(repo).activity)}</p>
+        <p>Added ${escapeHtml(formatDate(repo.addedAt))}. ${escapeHtml(claims.checked)} ${escapeHtml(claims.activity)}</p>
       </article>
     </section>
     ${sectionFrame("Related", "More repos from the same shelf.", `<div class="card-grid">${related.map((item) => repoCard(item)).join("")}</div>`)}
@@ -890,21 +912,21 @@ export function buildContactPage(siteData, baseHref = "../") {
 
 export function buildPrivacyPage(siteData, baseHref = '../') {
   const content = `<section class="content-section">
-    <p>Last updated: <time datetime="${PRIVACY_UPDATED}">16 November 2026</time>.</p>
+    <p>Last updated: <time datetime="${PRIVACY_UPDATED}">${formatDate(PRIVACY_UPDATED)}</time>.</p>
     <h2>Who runs this site</h2>
     <p>Repo Foundry is run by Kol Tregaskes. For privacy requests, use the <a href="contact/">existing contact route</a> or email <a href="mailto:${escapeAttribute(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a>.</p>
     <h2>Hosting and request logs</h2>
     <p>This build is prepared for GitHub Pages. GitHub may record visitors' IP addresses and request information for security when the site is served. We have not verified the host's log retention period. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages hosting information</a>. A Cloudflare proxy is a proposal only; it is not an active part of this build.</p>
     <h2>Third-party resources</h2>
     <p>Pages request a Google Fonts stylesheet from <code data-privacy-host="fonts.googleapis.com">fonts.googleapis.com</code> and font files from <code data-privacy-host="fonts.gstatic.com">fonts.gstatic.com</code>. These requests, including preconnections, disclose connection information such as your IP address and may include browser and referrer information. See <a href="https://policies.google.com/privacy">Google's privacy information</a>.</p>
-    <p>Styles, scripts, the favicon and social preview image are served from this site's own origin. This build does not request GitHub avatars or remote repository images: repository posters use text and CSS. Repository data contains locally generated SVG previews, rather than a GitHub image service. A future remote image host must be disclosed before it is enabled.</p>
+    <p>Site styles, site scripts, the favicon and social preview image are served from this site's own origin. This build does not request GitHub avatars or remote repository images: repository posters use text and CSS. Repository data contains locally generated SVG previews, rather than a GitHub image service. A future remote image host must be disclosed before it is enabled.</p>
     <h2>Links and structured data</h2>
     <p>External links open other services only when followed. Structured data also names external destinations and the schema vocabulary; it does not load them as page resources. These destinations have their own privacy practices. Navigation permission never authorises an image, script, font, preload, manifest or tracking request to the same host.</p>
     <ul>${NAVIGATION_HOSTS.map(host=>`<li><code data-privacy-navigation-host="${escapeAttribute(host)}">${escapeHtml(host)}</code></li>`).join('')}</ul>
     <h2>Browser storage and offline features</h2>
     <p>The display controls store your chosen skin and accent in localStorage under <code>foundry.skin</code> and <code>foundry.accent</code>. These preferences stay in your browser until you clear them. This code sets no cookies, sessionStorage or IndexedDB records and registers no service worker. It contains no cache cleanup routine. Other sites on the shared koltregaskes.github.io origin can share browser storage or have previously installed workers; their state has not been inspected.</p>
     <h2>Analytics</h2>
-    <p>No analytics collector, tracking pixel or analytics event sender is active in this code. Cookieless analytics is planned, not active. This statement does not mean that the hosting provider keeps no request logs.</p>
+    ${goatCounterHost ? `<p>Repo Foundry uses GoatCounter to measure aggregate visits without analytics cookies or browser storage. Your browser loads the script from <code data-privacy-host="${new URL(GOATCOUNTER_SCRIPT_URL).hostname}">${new URL(GOATCOUNTER_SCRIPT_URL).hostname}</code> and sends a page view to <code data-privacy-host="${goatCounterHost}">${goatCounterHost}</code>. The request includes the page path and may include the referrer, browser, language and screen width. GoatCounter temporarily uses the IP address and browser information to count repeat visits. See <a href="https://www.goatcounter.com/help/privacy">GoatCounter’s privacy policy</a>.</p>` : `<p>Cookieless page-view analytics are currently disabled.</p>`}
     <h2>Contact information and purposes</h2>
     <p>The contact form prepares a draft locally. It does not send a message to a server or save the message in browser storage. You choose whether to send it using your email software. If you send an email, its contents and your contact details are used to reply and deal with your request, and pass through email providers. Correspondence is kept only as needed for that purpose or applicable obligations.</p>
     <p>Site delivery, security and responding to enquiries are supported by legitimate interests in running the site and answering requests. If a future optional service needs consent, it will require an updated notice and appropriate controls before activation.</p>

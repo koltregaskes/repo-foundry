@@ -9,9 +9,9 @@ import { buildRepoDetailPage, buildRepoDirectoryPage, buildPublicHome } from '..
 const now = new Date('2026-11-16T12:00:00Z');
 test('archived is always historical, including stale and missing check dates', () => {
   for (const metadataCheckedAt of [null, '2026-01-01', '2026-11-16']) assert.match(repositoryClaims({archived:true,metadataCheckedAt},now).status,/Archived repository/);
-  assert.match(repositoryClaims({},now).checked,/unverified/);
-  assert.match(repositoryClaims({archived:false,metadataCheckedAt:'2027-01-01'},now).status,/unverified/);
-  assert.match(repositoryClaims({editorialReviewedAt:'2027-01-01'},now).editorial,/unverified/);
+  assert.equal(repositoryClaims({},now).checked,"");
+  assert.equal(repositoryClaims({archived:false,metadataCheckedAt:'2027-01-01'},now).status, "");
+  assert.equal(repositoryClaims({editorialReviewedAt:'2027-01-01'},now).editorial, "");
   assert.match(repositoryClaims({archived:false,metadataCheckedAt:'2026-01-01'},now).status,/stale/);
   assert.match(repositoryClaims({archived:false,metadataCheckedAt:'2026-11-16',pushedAt:'2025-01-01'},now).status,/Inactive snapshot/);
 });
@@ -37,17 +37,18 @@ test('static dossier, cards, home and browser cards keep archive and check quali
    };
    const dossier = buildRepoDetailPage(data, repo);
    assert.match(dossier, /Archived repository/);
-   assert.ok(dossier.includes('Reported licence: '+(repo.licenseSpdx || 'unverified')));
+   assert.equal(dossier.includes('Reported licence: MIT'), Boolean(metadataCheckedAt));
+   assert.doesNotMatch(dossier, /Reported licence: unverified|Review date: unverified/);
    assert.doesNotMatch(dossier, /api\.github\.com/);
    assert.match(buildPublicHome({...data, repos:[repo], featured:[repo]}), /Archived repository/);
    const publicData = discoveryData({...data, repos:[repo]});
    assert.equal(publicData.repos[0].licenseUrl, undefined);
    const expectedCheck = 'Metadata checked: '+(metadataCheckedAt?.slice(0, 10) ?? 'unverified');
-   assert.ok(buildRepoDirectoryPage(publicData, true).includes(expectedCheck));
+   assert.equal(buildRepoDirectoryPage(publicData, true).includes(expectedCheck), Boolean(metadataCheckedAt));
    context.repo = repo;
    const card = vm.runInContext('repoCard(repo)', context);
    assert.match(card, /Archived repository/);
    assert.match(card, /Identity and stars checked:/);
-   assert.ok(card.includes(expectedCheck));
+   assert.equal(card.includes(expectedCheck), Boolean(metadataCheckedAt));
  }
 });

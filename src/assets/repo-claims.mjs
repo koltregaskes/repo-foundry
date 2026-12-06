@@ -1,22 +1,35 @@
 // Shared by static templates and browser-rendered cards. No build date is evidence.
+const londonDate = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London",
+});
+
 export function repositoryClaims(repo, now = new Date()) {
-  const valid = value => typeof value === 'string' && Number.isFinite(Date.parse(value)) && Date.parse(value) <= new Date(now).getTime() + 300000;
-  const date = value => valid(value) ? value.slice(0, 10) : 'unverified';
-  const checked = repo.metadataCheckedAt;
-  const stale = !valid(checked) || new Date(now) - new Date(checked) > 7 * 86400000;
-  const status = repo.archived === true
-    ? 'Archived repository. Historical reference; no further updates expected.'
-    : !valid(checked) || repo.archived !== false
-      ? 'Archive and maintenance status unverified.'
-      : stale ? 'Archive and maintenance status may be stale; recheck upstream.'
-        : valid(repo.pushedAt) && new Date(now) - new Date(repo.pushedAt) > 180 * 86400000
-          ? 'Inactive snapshot: no recorded push in the past 180 days; maintenance unverified.'
-          : 'Not archived when checked; ongoing maintenance unverified.';
+  const valid = value => typeof value === "string" && Number.isFinite(Date.parse(value)) &&
+    Date.parse(value) <= new Date(now).getTime() + 300000;
+  const checkedAt = repo.metadataCheckedAt;
+  const age = new Date(now) - new Date(checkedAt);
+  const stale = age > 7 * 86400000;
+  let status = "";
+  if (repo.archived === true) {
+    status = "Archived repository. Historical reference.";
+  } else if (repo.archived === false && valid(checkedAt)) {
+    if (stale) status = "Archive status may be stale. Recheck upstream.";
+    else if (valid(repo.pushedAt) && new Date(now) - new Date(repo.pushedAt) > 180 * 86400000) {
+      status = "Inactive snapshot. No recorded push in the past 180 days.";
+    } else status = "Upstream archive flag was clear when checked.";
+  }
+
+  const checks = [];
+  if (valid(repo.refreshedAt)) checks.push(`Identity and stars checked: ${londonDate.format(new Date(repo.refreshedAt))}.`);
+  if (valid(checkedAt)) checks.push(`Metadata checked: ${londonDate.format(new Date(checkedAt))}${stale ? " (stale snapshot)" : ""}.`);
+
   return {
     status,
-    checked: `Identity and stars checked: ${date(repo.refreshedAt)}. Metadata checked: ${date(checked)}${stale && valid(checked) ? ' (stale snapshot)' : ''}.`,
-    editorial: `Editorial snapshot. Review date: ${date(repo.editorialReviewedAt)}. Recheck upstream before use.`,
-    activity: `Last upstream push: ${date(repo.pushedAt)}.`,
-    licence: `Reported licence: ${repo.licenseSpdx || 'unverified'}${stale ? ' (unverified or stale snapshot)' : ''}. Check repository and component terms before reuse; model licences may differ.`,
+    checked: checks.join(" "),
+    editorial: valid(repo.editorialReviewedAt) ? `Review date: ${londonDate.format(new Date(repo.editorialReviewedAt))}.` : "",
+    activity: valid(repo.pushedAt) ? `Last upstream push: ${londonDate.format(new Date(repo.pushedAt))}.` : "",
+    licence: repo.licenseSpdx && !["NOASSERTION", "NONE", "UNVERIFIED"].includes(repo.licenseSpdx.toUpperCase())
+      ? `Reported licence: ${repo.licenseSpdx}${stale && valid(checkedAt) ? " (stale snapshot)" : ""}. Check repository and component terms before reuse.`
+      : "",
   };
 }
