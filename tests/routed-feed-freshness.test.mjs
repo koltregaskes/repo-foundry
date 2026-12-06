@@ -18,7 +18,7 @@ function feedAt(iso) {
     acquisition:{status:'healthy',attempted:1,succeeded:1,failed:0,sources:[{id:'fixture',name:'Fixture',required:false,outcome:'success',attemptedAt:iso,lastSuccessAt:iso}]},
     site: "Repo Foundry",
     article_count: 1,
-    articles: [{ title: "Release", url: "https://example.com/release", date: iso }],
+    articles: [{ title: "Example v1.0 release", url: "https://github.com/example/example/releases/tag/v1.0", date: iso }],
   };
 }
 
@@ -32,7 +32,14 @@ test("a feed younger than one day does not warn", () => {
 });
 
 
-test('a fresh empty feed does not warn', () => {
+test("the fresh central export needs no per-source acquisition record", () => {
+  const { acquisition, ...feed } = feedAt(now.toISOString());
+  const assessment = assessRoutedFeedFreshness(feed, now);
+  assert.equal(assessment.warn, false);
+  assert.equal(assessment.hardFail, false);
+});
+
+test('a fresh empty feed fails freshness', () => {
   const generated = new Date(now.getTime() - 12 * 60 * 60 * 1000).toISOString()
   const assessment = assessRoutedFeedFreshness({
     ...feedAt(generated),
@@ -41,8 +48,8 @@ test('a fresh empty feed does not warn', () => {
     acquisition:{status:'healthy',attempted:1,succeeded:1,failed:0,sources:[{id:'fixture',name:'Fixture',required:false,outcome:'success',attemptedAt:generated,lastSuccessAt:generated}]},
   }, now)
 
-  assert.equal(assessment.warn, false)
-  assert.equal(assessment.hardFail, false)
+  assert.equal(assessment.warn, true)
+  assert.equal(assessment.hardFail, true)
   assert.equal(assessment.newestItemAt, null)
 })
 
@@ -53,9 +60,8 @@ test("a one-day-old feed warns before the three-day build gate", () => {
   assert.equal(assessment.warn, true);
   assert.equal(assessment.hardFail, false);
   assert.ok(assessment.ageDays < HARD_MAX_DAYS);
-  assert.match(formatReport(assessment), /Missing source: The 05:15 UTC refresh/);
-  assert.match(MISSING_SOURCE, /sources\.json/);
-  assert.match(MISSING_SOURCE, /sites\/repo-foundry\/content\/public\/generated/);
+  assert.match(formatReport(assessment), /Missing source: The Mac publisher/);
+  assert.match(MISSING_SOURCE, /central Repo Foundry news export/);
 });
 
 test("the scheduled workflow runs this check every day", () => {

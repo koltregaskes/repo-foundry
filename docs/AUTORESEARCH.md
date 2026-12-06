@@ -55,17 +55,20 @@ The public build consumes `content/public/generated/news-feed-latest.json` direc
 It rejects the build when the feed's generated time, or its newest article when the list is not empty, is more than three days old. A fresh empty article list is valid. The compiled
 site records the exact consumer path and source timestamps in `sourceProvenance.news`.
 
-`.github/workflows/refresh-routed-feed.yml` runs every day at 05:15 UTC. It checks out
-`shared/website-tools/pipelines/news` from `koltregaskes/ai-resource-hub`, fetches every entry in
-`config/sources.json`, and applies the Repo Foundry filter in `site-filters.json`. A successful fetch
-commits `content/public/generated/news-feed-latest.json`, including a fresh empty article list when
-nothing matches. Unavailable sources are reported; the feed changes only when a majority succeeds.
-After a commit, the same run publishes GitHub Pages. The job does not invent articles.
+Run `node scripts/import-routed-feed.mjs /path/to/central/content/public/generated/news-feed-latest.json`
+from the publisher checkout. The import accepts fresh repository updates from reviewed navigation
+hosts and leaves the last snapshot in place if there are no publishable items or the export is
+older than the committed snapshot. Validate, then commit only
+`content/public/generated/news-feed-latest.json`. An authenticated push to main triggers the
+standard Pages deployment, which generates both the news page and RSS from that snapshot.
 
-`.github/workflows/routed-feed-freshness.yml` remains the early signal. It runs at 06:30 UTC and fails
-once the committed feed is one day old, before the three-day gate. `npm run sync:news` only refreshes
-private local `repo-news.json`. The shared routing file lists Repo Foundry as a destination at
-`sites/repo-foundry/content/public/generated`.
+`.github/workflows/routed-feed-freshness.yml` runs at 06:30 UTC and fails once the committed feed
+is one day old, before the three-day gate. `npm run sync:news` refreshes the private local
+`repo-news.json`.
+
+Set the GitHub Actions repository variable `GOATCOUNTER_SITE_CODE` to the site's public GoatCounter
+code to enable aggregate page views in Pages builds. Without the variable, the site makes no
+GoatCounter requests. Keep individual page-view collection disabled in GoatCounter.
 
 Run `npm run validate:public` before review. It proves the routed consumer, checks source age, builds
 the site, and scans the output for local workspace, session, checkout, and database leakage.

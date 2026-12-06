@@ -188,7 +188,7 @@ test("an empty feed document is a successful fetch and a matched item is written
     },
   ]);
   const bodies = {
-    "https://export.arxiv.org/rss/cs.AI": "<rss version=\"2.0\"><channel><title>cs.AI</title></channel></rss>",
+    "https://rss.arxiv.org/rss/cs.AI": "<rss version=\"2.0\"><channel><title>cs.AI</title></channel></rss>",
     "https://huggingface.co/blog/feed.xml": "<rss version=\"2.0\"><channel><item><title>LitPivot</title><link>https://huggingface.co/blog/allenai/litpivot</link><pubDate>Fri, 23 Oct 2026 16:15:50 GMT</pubDate><description>Open-source library release, fetched from the feed.</description></item></channel></rss>",
   };
   const result = await refreshRoutedFeed({
@@ -286,24 +286,6 @@ test('a non-retryable HTTP response fails immediately and names the source', asy
   assert.match(result.failures[0], /^venturebeat-ai \(VentureBeat AI\) could not be fetched: HTTP 404$/)
   assert.equal(fs.existsSync(outputPath), false)
 })
-
-test("the refresh workflow fetches the shared config and commits the feed", () => {
-  const workflow = fs.readFileSync(
-    new URL("../.github/workflows/refresh-routed-feed.yml", import.meta.url),
-    "utf8",
-  );
-  assert.match(workflow, /cron: '15 5 \* \* \*'/);
-  assert.match(workflow, /repository: koltregaskes\/ai-resource-hub/);
-  assert.match(workflow, /shared\/website-tools\/pipelines\/news/);
-  assert.match(workflow, /persist-credentials: false/);
-  assert.match(workflow, /node scripts\/refresh-routed-feed\.mjs --pipeline/);
-  assert.match(workflow, /git add -- content\/public\/generated\/news-feed-latest\.json/);
-  assert.doesNotMatch(workflow, /git add -A|git add \./);
-  assert.match(workflow, /gh workflow run deploy-pages.yml --ref main/);
-  assert.match(workflow, /actions: write/);
-  assert.doesNotMatch(workflow, /upload-pages-artifact|deploy-pages@/);
-  assert.doesNotMatch(workflow, /secrets\.[A-Z0-9_]*(?:PAT|TOKEN)/);
-});
 
 test('one unavailable source preserves the healthy majority and reports the failure', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'routed-feed-'));

@@ -1,5 +1,7 @@
 """Validate built SEO and crawlability, with no network or dependencies."""
 from pathlib import Path
+from datetime import datetime
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from urllib.parse import urlparse, unquote
 import json, os, re, struct, zlib
@@ -84,6 +86,10 @@ for url in re.findall(r'\]\((https?://[^)]+)\)',llms):
  if url.startswith(BASE):assert local(url).is_file(),('llms missing target',url)
 feed=ET.parse(ROOT/FEED);assert feed.getroot().tag=='rss'
 assert feed.find('channel/link').text==BASE
+provenance=json.loads((ROOT/'data/source-provenance.json').read_text(encoding='utf8'))
+export_time=datetime.fromisoformat(provenance['news']['generatedAt'].replace('Z', '+00:00'))
+build_time=parsedate_to_datetime(feed.findtext('channel/lastBuildDate'))
+assert build_time==export_time.replace(microsecond=0),'RSS lastBuildDate differs from the news export timestamp'
 for item in feed.findall('channel/item'):
  assert item.findtext('title') and item.findtext('guid') and item.findtext('pubDate'),'incomplete RSS item'
  url=item.findtext('link');parsed=urlparse(url or '');assert parsed.scheme=='https' and parsed.hostname and not parsed.username,'unsafe feed link'
