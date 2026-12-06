@@ -193,8 +193,8 @@ function sectionFrame(title, description, content, actions = "") {
   return `<section class="content-section" data-reveal>
     <div class="section-heading">
       <div>
-        <p class="eyebrow">${escapeHtml(title)}</p>
-        <h2>${escapeHtml(description)}</h2>
+        <h2>${escapeHtml(title)}</h2>
+        <p class="section-heading__description">${escapeHtml(description)}</p>
       </div>
       ${actions}
     </div>
@@ -294,19 +294,19 @@ function buildHomeContent(siteData) {
     ${scoreboard(siteData)}
     ${sectionFrame(
       "Browse by lane",
-      "Shelves for the public repo library, grouped by operator concern rather than alphabetical hoarding.",
+      "Find repositories by what you want to build.",
       `<div class="lane-grid">${lanes}</div>`,
       `<a class="button-link button-link--ghost" href="repos/">Open library</a>`,
     )}
     ${sectionFrame(
       "Featured dossiers",
-      "The first shelf: high-signal repos with enough traction and relevance to deserve immediate attention.",
+      "Start with these curated repositories.",
       `<div class="card-grid card-grid--feature">${siteData.featured.slice(0, 4).map((repo) => repoCard(repo)).join("")}</div>`,
       `<a class="button-link button-link--ghost" href="trending/">Recent additions</a>`,
     )}
     ${sectionFrame(
       "CLI and agents",
-      "Coding-agent CLIs, command surfaces, and agent workflow references closest to hands-on development.",
+      "Command-line tools and workflow references for coding agents.",
       `<div class="card-grid">${siteData.codexResources.slice(0, 3).map(resourceCard).join("")}</div>`,
       `<a class="button-link button-link--ghost" href="resources/codex/">Open shelf</a>`,
     )}
@@ -337,24 +337,24 @@ function buildFeedContent(siteData) {
   const highlights = siteData.repos.slice(0, 3).map((repo) => repoCard(repo, { compact: true, action: "Read dossier" })).join("");
   const stories = siteData.news.length
     ? siteData.news.map(newsCard).join("")
-    : `<p class="empty-state">No public release items were returned. Browse the <a href="repos/">repository library</a>.</p>`;
+    : `<p class="empty-state">No release updates are available. Browse the <a href="repos/">repository library</a>.</p>`;
 
   return `
     ${telemetry(siteData, "Broadcast on-air")}
     ${sourceSnapshot(siteData)}
     <section class="feed-grid" data-reveal>
       <div class="story-stack">
-        <h2 class="eyebrow">// story drops</h2>
+        <h2 class="eyebrow">Release updates</h2>
         ${stories}
       </div>
-      <aside class="source-panel">
-        <p class="eyebrow">Highlight reel</p>
+      <section class="source-panel" aria-labelledby="feed-highlights">
+        <h2 class="eyebrow" id="feed-highlights">Repository highlights</h2>
         ${highlights}
         <div class="source-panel__note">
           <p class="eyebrow">Sources</p>
-          <p>Feed items pass conservative article-level rules for repository releases and material open-source software updates. Publisher-wide tags do not establish relevance. Check the linked source before reuse.</p>
+          <p>Each item links to its original source for release notes or project details.</p>
         </div>
-      </aside>
+      </section>
     </section>
     ${scoreboard(siteData)}
   `;
@@ -423,7 +423,7 @@ function buildContactContent() {
         <noscript><p>The draft form needs JavaScript. Use the email link on this page instead; this form sends nothing.</p></noscript>
         <p class="form-status" data-contact-status aria-live="polite"></p>
       </form>
-      <aside class="channel-stack">
+      <section class="channel-stack" aria-label="Contact channels">
         <article class="channel-card">
           <p class="eyebrow">Channel</p>
           <h3>GitHub</h3>
@@ -441,7 +441,7 @@ function buildContactContent() {
           <h3>Public-safe only.</h3>
           <p>Please do not send secrets, credentials, private repo links, or local workspace paths.</p>
         </article>
-      </aside>
+      </section>
     </section>
   `;
 }
@@ -452,8 +452,7 @@ function buildListingContent(siteData, items, page, archiveOnly = false) {
     <section class="content-section" data-reveal>
       <div class="section-heading">
         <div>
-          <p class="eyebrow">${archiveOnly ? "Archive" : "Library"}</p>
-          <h2>${page === "trending" ? "Repository additions ordered by their original added date, with older records retained." : "The main browse surface for curated repositories."}</h2>
+          <h2>${archiveOnly ? "Archive" : page === "trending" ? "Latest additions" : "Browse repositories"}</h2>
         </div>
         <div class="action-row">
           ${archiveOnly ? `<a class="button-link button-link--ghost" href="${page === "trending" ? "trending/" : "repos/"}">Back to latest</a>` : `<a class="button-link button-link--ghost" href="${page === "trending" ? "trending/archive/" : "repos/archive/"}">Open archive</a>`}
@@ -651,7 +650,7 @@ export function buildRepoDetailPage(siteData, repo, baseHref = "../../") {
         <span class="pill">${escapeHtml(repo.category)}</span>
         ${repo.stars > 0 ? `<span class="pill pill--soft">${number(repo.stars)} stars</span>` : ""}
       </div>
-      <h2>${escapeHtml(repo.name)}</h2>
+      <h2 class="dossier-hero__title">Overview</h2>
       ${claims.status ? `<p>${escapeHtml(claims.status)}</p>` : ""}
       ${claims.editorial ? `<p>${escapeHtml(claims.editorial)}</p>` : ""}
       <p>${escapeHtml(repo.summary)}</p>
@@ -678,7 +677,7 @@ export function buildRepoDetailPage(siteData, repo, baseHref = "../../") {
         <p>Added ${escapeHtml(formatDate(repo.addedAt))}. ${escapeHtml(claims.checked)} ${escapeHtml(claims.activity)}</p>
       </article>
     </section>
-    ${sectionFrame("Related", "More repos from the same shelf.", `<div class="card-grid">${related.map((item) => repoCard(item)).join("")}</div>`)}
+    ${related.length ? sectionFrame("Related repositories", "More repos from the same lane.", `<div class="card-grid">${related.map((item) => repoCard(item)).join("")}</div>`) : ""}
   `;
 
   return buildDocument({

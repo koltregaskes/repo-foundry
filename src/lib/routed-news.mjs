@@ -180,6 +180,7 @@ export function assertRoutedNewsFeed(
 
 export function compileRoutedNewsFeed(feed, options = {}) {
   const provenance = assertRoutedNewsFeed(feed, options);
+  const urls = new Set();
   const news = feed.articles
     .filter(article => classifyArticle(article).tags.includes("open_source"))
     .map((article) => {
@@ -209,6 +210,11 @@ export function compileRoutedNewsFeed(feed, options = {}) {
     })
     .filter((article) => article.title && article.url && article.summary)
     .sort((left, right) => new Date(right.publishedAt).getTime() - new Date(left.publishedAt).getTime())
+    .filter(({ url }) => {
+      if (urls.has(url)) return false;
+      urls.add(url);
+      return true;
+    })
     .slice(0, 12);
 
 

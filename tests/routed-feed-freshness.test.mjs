@@ -18,7 +18,7 @@ function feedAt(iso) {
     acquisition:{status:'healthy',attempted:1,succeeded:1,failed:0,sources:[{id:'fixture',name:'Fixture',required:false,outcome:'success',attemptedAt:iso,lastSuccessAt:iso}]},
     site: "Repo Foundry",
     article_count: 1,
-    articles: [{ title: "Release", url: "https://example.com/release", date: iso }],
+    articles: [{ title: "Example v1.0 release", url: "https://github.com/example/example/releases/tag/v1.0", date: iso }],
   };
 }
 
@@ -39,7 +39,7 @@ test("the fresh central export needs no per-source acquisition record", () => {
   assert.equal(assessment.hardFail, false);
 });
 
-test('a fresh empty feed does not warn', () => {
+test('a fresh empty feed fails freshness', () => {
   const generated = new Date(now.getTime() - 12 * 60 * 60 * 1000).toISOString()
   const assessment = assessRoutedFeedFreshness({
     ...feedAt(generated),
@@ -48,8 +48,8 @@ test('a fresh empty feed does not warn', () => {
     acquisition:{status:'healthy',attempted:1,succeeded:1,failed:0,sources:[{id:'fixture',name:'Fixture',required:false,outcome:'success',attemptedAt:generated,lastSuccessAt:generated}]},
   }, now)
 
-  assert.equal(assessment.warn, false)
-  assert.equal(assessment.hardFail, false)
+  assert.equal(assessment.warn, true)
+  assert.equal(assessment.hardFail, true)
   assert.equal(assessment.newestItemAt, null)
 })
 

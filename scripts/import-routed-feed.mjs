@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { ROUTED_NEWS_PATH } from "../src/lib/constants.mjs";
+import { classifyArticle } from "../src/lib/article-relevance.mjs";
 import { NAVIGATION_HOSTS } from "../src/lib/privacy.mjs";
 import { assertRoutedNewsFeed, compileRoutedNewsFeed } from "../src/lib/routed-news.mjs";
 
@@ -18,9 +19,12 @@ const articles = input.articles
   })
   .map(({ title, url, source, date, summary }) => ({ title, url, source, date, summary }));
 const { news } = compileRoutedNewsFeed({ ...input, articles, article_count: articles.length });
-const byUrl = new Map(articles.map(article => [new URL(article.url).href, article]));
-const publishable = [...new Set(news.map(({ url }) => url))].map(url => {
-  const article = byUrl.get(url);
+const publishable = news.map(({ url, publishedAt }) => {
+  const article = articles.find(candidate =>
+    new URL(candidate.url).href === url &&
+    new Date(candidate.date).toISOString() === publishedAt &&
+    classifyArticle(candidate).tags.includes("open_source")
+  );
   if (!/\/releases?\//i.test(new URL(url).pathname)) return article;
   const repository = new URL(url).pathname.split("/").slice(1, 3).join("/");
   return { ...article, summary: `Read the upstream release notes for ${repository}.` };

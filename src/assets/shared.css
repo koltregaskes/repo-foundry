@@ -799,6 +799,11 @@ p {
   text-transform: uppercase;
 }
 
+.section-heading__description {
+  margin-top: var(--space-2);
+  color: var(--ink-2);
+}
+
 .action-row,
 .tag-row,
 .repo-card__topline,
@@ -1021,6 +1026,7 @@ p {
 
 .feed-grid {
   grid-template-columns: minmax(0, 1fr) minmax(320px, 0.48fr);
+  align-items: start;
 }
 
 .news-card {
@@ -1171,6 +1177,10 @@ p {
   line-height: var(--lh-tight);
   overflow-wrap: anywhere;
   text-transform: uppercase;
+}
+
+.dossier-hero .dossier-hero__title {
+  font-size: clamp(1.8rem, 3vw, 3.5rem);
 }
 
 .detail-hero p {

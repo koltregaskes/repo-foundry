@@ -1,4 +1,4 @@
-import {assertRoutedNewsFeed} from '../src/lib/routed-news.mjs';
+import {compileRoutedNewsFeed} from '../src/lib/routed-news.mjs';
 /**
  * Fails once the committed routed feed is a day old.
  *
@@ -24,17 +24,17 @@ export const MISSING_SOURCE =
   "The Mac publisher imports the central Repo Foundry news export and commits the public snapshot.";
 
 export function assessRoutedFeedFreshness(feed, now = new Date()) {
-  const provenance=assertRoutedNewsFeed(feed,{now,maxAgeDays:HARD_MAX_DAYS,allowStale:true});
+  const {news, provenance}=compileRoutedNewsFeed(feed,{now,maxAgeDays:HARD_MAX_DAYS,allowStale:true});
   const generatedMs=new Date(provenance.generatedAt).getTime();
-  const newestMs=provenance.newestItemAt?new Date(provenance.newestItemAt).getTime():generatedMs;
+  const newestMs = news.length ? Date.parse(news[0].publishedAt) : generatedMs;
   const degraded = Boolean(provenance.acquisition && provenance.acquisition.status !== "healthy");
   const ageDays=Math.max(new Date(now)-generatedMs,new Date(now)-newestMs)/86400000;
-  return {...provenance,ageDays,warn:ageDays>=WARN_AFTER_DAYS || degraded,hardFail:ageDays>HARD_MAX_DAYS || degraded};
+  return {...provenance,ageDays,warn:ageDays>=WARN_AFTER_DAYS || degraded || !news.length,hardFail:ageDays>HARD_MAX_DAYS || degraded || !news.length};
 }
 
 export function formatReport(assessment) {
   return [
-    `Routed feed is ${assessment.ageDays.toFixed(1)} days old (generated ${assessment.generatedAt}, newest item ${assessment.newestItemAt ?? 'none (empty source)'}).`,
+    `Routed feed is ${assessment.ageDays.toFixed(1)} days old (generated ${assessment.generatedAt}, newest item ${assessment.newestItemAt ?? 'none (empty source)'}, ${assessment.consumedItems} public updates).`,
     `This check fails at ${WARN_AFTER_DAYS} day so a missed refresh is visible before the ${HARD_MAX_DAYS}-day build gate.`,
     `Missing source: ${MISSING_SOURCE}`,
   ].join(" ");

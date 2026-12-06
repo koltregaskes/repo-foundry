@@ -43,7 +43,10 @@ test('static dossier, cards, home and browser cards keep archive and check quali
    assert.match(buildPublicHome({...data, repos:[repo], featured:[repo]}), /Archived repository/);
    const publicData = discoveryData({...data, repos:[repo]});
    assert.equal(publicData.repos[0].licenseUrl, undefined);
-   const expectedCheck = 'Metadata checked: '+(metadataCheckedAt?.slice(0, 10) ?? 'unverified');
+   const checkedDate = metadataCheckedAt ? new Intl.DateTimeFormat('en-GB', {
+     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London',
+   }).format(new Date(metadataCheckedAt)) : 'unverified';
+   const expectedCheck = 'Metadata checked: '+checkedDate;
    assert.equal(buildRepoDirectoryPage(publicData, true).includes(expectedCheck), Boolean(metadataCheckedAt));
    context.repo = repo;
    const card = vm.runInContext('repoCard(repo)', context);

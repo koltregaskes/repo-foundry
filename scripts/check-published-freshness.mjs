@@ -11,7 +11,7 @@ export async function verifyPublishedSite({base,feed,metadata,now=new Date(),fet
  const html=await get('news/'),rss=await get('feed.xml');assert.match(rss,/<rss\b/,'published RSS document missing');
  assert.ok(html.includes('href="'+new URL('news/',base).href+'"'),'news canonical differs');
  for(const item of news){assert.ok(html.includes(escapeHtml(item.title))&&html.includes(escapeHtml(item.url)),'deployed news item missing');assert.ok(rss.includes(escapeHtml(item.url))&&rss.includes(new Date(item.publishedAt).toUTCString()),'deployed RSS item/date missing');}
- if(!news.length)assert.match(html,/No public release items were returned/i,'empty source is not honestly presented');
+ if(!news.length)assert.match(html,/No release updates are available/i,'empty source is not honestly presented');
  const first=metadata.repos?.[0];assert.ok(first?.slug,'no repository dossier to prove');const dossier=await get('repos/'+first.slug+'/');assert.ok(dossier.includes(escapeHtml(first.name)),'deployed dossier identity missing');
  return {checkedAt:now.toISOString(),sourceGeneratedAt:provenance.generatedAt,newestSourceItemAt:provenance.newestItemAt,metadataGeneratedAt:expectedMetadata.generatedAt,itemCount:news.length,checks};
 }

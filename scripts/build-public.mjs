@@ -67,8 +67,10 @@ const feedItems = siteData.news.map((item) => {
   if (!Number.isFinite(date.getTime())) throw new Error("RSS item has an invalid publication date");
   return `<item><title>${escapeHtml(item.title)}</title><link>${escapeHtml(item.url)}</link><guid isPermaLink="false">${escapeHtml(item.url)}</guid><description>${escapeHtml(item.summary || item.title)}</description><pubDate>${date.toUTCString()}</pubDate></item>`;
 }).join("\n");
+const newsUpdatedAt = new Date(siteData.contentModifiedAt);
+const rssLastBuildDate = newsUpdatedAt.toUTCString();
 await writeText(path.join(PUBLIC_DIST_ROOT, "feed.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Repo Foundry releases</title><link>${SITE_URL}/</link><description>Curated open-source release updates. Dates come from the source articles.</description><language>en-gb</language><atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>${feedItems}</channel></rss>`);
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Repo Foundry releases</title><link>${SITE_URL}/</link><description>Curated open-source release updates. Dates come from the source articles.</description><language>en-gb</language><lastBuildDate>${rssLastBuildDate}</lastBuildDate><atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>${feedItems}</channel></rss>`);
 await writeJson(path.join(PUBLIC_DIST_ROOT, "data", "source-provenance.json"), siteData.sourceProvenance);
 
 await writePage("index.html", buildPublicHome(siteData, "./"));
@@ -113,12 +115,17 @@ const publicRoutes = [
 
 const siteUrl = SITE_URL;
 const defaultLastmod = new Date(siteData.generatedAt || Date.now()).toISOString().slice(0, 10);
-const newsLastmod = new Date(siteData.contentModifiedAt || siteData.generatedAt || Date.now()).toISOString().slice(0, 10);
+const newsLastmod = newsUpdatedAt.toISOString().slice(0, 10);
+const homeLastmod = [defaultLastmod, newsLastmod].sort().at(-1);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${publicRoutes
   .map((route) => {
-    const lastmod = route === "privacy/" ? PRIVACY_UPDATED : route === "" || route === "news/" ? newsLastmod : defaultLastmod;
+    const lastmod = {
+      "": homeLastmod,
+      "news/": newsLastmod,
+      "privacy/": PRIVACY_UPDATED,
+    }[route] ?? defaultLastmod;
     return `  <url><loc>${siteUrl}/${route}</loc><lastmod>${lastmod}</lastmod></url>`;
   })
   .join("\n")}
