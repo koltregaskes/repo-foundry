@@ -434,7 +434,7 @@ p {
 
 .telemetry-bar {
   display: grid;
-  grid-template-columns: minmax(180px, 0.9fr) repeat(4, minmax(130px, 1fr));
+  grid-template-columns: minmax(180px, 0.9fr) repeat(auto-fit, minmax(130px, 1fr));
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
@@ -564,7 +564,7 @@ p {
 
 .agent-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
 }
 
@@ -618,7 +618,7 @@ p {
 
 .agent-card__name {
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2vw, 2rem);
+  font-size: clamp(1.1rem, 1.35vw, 1.5rem);
   font-weight: 900;
   line-height: 1;
   text-transform: uppercase;
@@ -901,11 +901,11 @@ p {
 
 .repo-card {
   display: grid;
-  grid-template-rows: 160px 1fr;
+  grid-template-rows: minmax(160px, auto) 1fr;
 }
 
 .repo-card--compact {
-  grid-template-rows: 96px 1fr;
+  grid-template-rows: minmax(120px, auto) 1fr;
 }
 
 .repo-poster {
@@ -1468,17 +1468,6 @@ p {
 :root[data-skin="term"] .agent-card__name {
   font-family: var(--font-mono);
   font-size: var(--fs-base);
-}
-
-body.has-motion [data-reveal] {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity var(--t-medium) var(--ease-out), transform var(--t-medium) var(--ease-out);
-}
-
-body.has-motion [data-reveal].is-visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 @keyframes livePulse {

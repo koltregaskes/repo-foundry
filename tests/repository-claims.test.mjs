@@ -8,9 +8,9 @@ import { buildRepoDetailPage, buildRepoDirectoryPage, buildPublicHome } from '..
 const now = new Date('2026-11-16T12:00:00Z');
 test('archived is always historical, including stale and missing check dates', () => {
   for (const metadataCheckedAt of [null, '2026-01-01', '2026-11-16']) assert.match(repositoryClaims({archived:true,metadataCheckedAt},now).status,/Archived repository/);
-  assert.match(repositoryClaims({},now).checked,/unverified/);
-  assert.match(repositoryClaims({archived:false,metadataCheckedAt:'2027-01-01'},now).status,/unverified/);
-  assert.match(repositoryClaims({editorialReviewedAt:'2027-01-01'},now).editorial,/unverified/);
+  assert.equal(repositoryClaims({},now).checked,"");
+  assert.equal(repositoryClaims({archived:false,metadataCheckedAt:'2027-01-01'},now).status, "");
+  assert.equal(repositoryClaims({editorialReviewedAt:'2027-01-01'},now).editorial, "");
   assert.match(repositoryClaims({archived:false,metadataCheckedAt:'2026-01-01'},now).status,/stale/);
   assert.match(repositoryClaims({archived:false,metadataCheckedAt:'2026-11-16',pushedAt:'2025-01-01'},now).status,/Inactive snapshot/);
 });
@@ -22,8 +22,8 @@ test('refresh records only allowlisted upstream evidence and never reviews edito
 test('static dossier, cards, home and browser cards keep archive and check qualifiers',()=>{
  const data=JSON.parse(fs.readFileSync('content/public/generated/site-data.json','utf8'));
  const repo=data.repos.find(x=>x.name==='daytonaio/daytona'); assert.equal(repo.archived,true);
- assert.match(buildRepoDetailPage(data,repo),/Archived repository/);assert.match(buildRepoDetailPage(data,repo),/Reported licence: unverified/);
- assert.match(buildRepoDirectoryPage({...data,repos:[repo]}),/Metadata checked: unverified/);
+ assert.match(buildRepoDetailPage(data,repo),/Archived repository/);assert.doesNotMatch(buildRepoDetailPage(data,repo),/Reported licence: unverified|Review date: unverified/);
+ assert.doesNotMatch(buildRepoDirectoryPage({...data,repos:[repo]}),/Metadata checked: unverified/);
  assert.match(buildPublicHome({...data,repos:[repo],featured:[repo]}),/Archived repository/);
  const source=fs.readFileSync('src/assets/public-app.js','utf8').replace(/^import .*;\n/, '');
  const context=vm.createContext({repositoryClaims,document:{getElementById:()=>null,baseURI:'https://example.com/'},URL});vm.runInContext(source,context);

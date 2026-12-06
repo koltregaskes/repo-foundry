@@ -35,14 +35,14 @@ test('one item works through acquisition, compilation and rendering before a mul
  const data=JSON.parse(fs.readFileSync('content/public/generated/site-data.json','utf8'));
  const html=buildNewsPage({...data,news:compiled.news,sourceProvenance:{news:compiled.provenance}});assert.match(html,/href="https:\/\/github.com\/owner\/tool\/releases\/tag\/v1"/);
 });
-test('partial failure persists counts, per-source last success and visible degraded notice',async()=>{
+test('partial failure persists counts, per-source last success for internal diagnostics',async()=>{
  const args=setup();await refreshRoutedFeed({...args,fetchImpl:fetcher()});
  const later=new Date(now.getTime()+60000),result=await refreshRoutedFeed({...args,now:later,fetchImpl:fetcher(['c'])});
  assert.equal(result.coverage.status,'degraded');assert.equal(result.coverage.succeeded,2);assert.equal(result.coverage.failed,1);assert.equal(result.coverage.sources[2].lastSuccessAt,date);
  const saved=JSON.parse(fs.readFileSync(args.outputPath,'utf8'));assert.deepEqual(saved.acquisition,result.coverage);
  const compiled=compileRoutedNewsFeed(saved,{now:later});assert.match(coverageMessage(compiled.provenance.acquisition),/Some sources unavailable/);
  const data=JSON.parse(fs.readFileSync('content/public/generated/site-data.json','utf8'));
- const html=buildNewsPage({...data,news:[],sourceProvenance:{news:compiled.provenance}});assert.match(html,/Some sources unavailable/);assert.match(html,/c: failure; last success: 2026-11-16/);
+ const html=buildNewsPage({...data,news:[],sourceProvenance:{news:compiled.provenance}});assert.doesNotMatch(html,/Some sources unavailable|c: failure/);
  assert.equal(assessRoutedFeedFreshness(saved,later).hardFail,true);
 });
 test('majority failure preserves feed bytes but writes failed attempt status',async()=>{

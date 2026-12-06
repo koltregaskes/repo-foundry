@@ -44,21 +44,23 @@ function repoPoster(record) {
 }
 
 function repoCard(record) {
+  const claims = repositoryClaims(record);
+  const detail = [claims.status, claims.editorial].filter(Boolean).join(" ");
   return `<article class="repo-card">
     ${repoPoster(record)}
     <div class="repo-card__body">
       <div class="repo-card__topline">
         <span class="pill">${escapeHtml(record.category)}</span>
-        <span class="pill pill--soft">${Number(record.stars || 0).toLocaleString()} stars</span>
+        ${record.stars > 0 ? `<span class="pill pill--soft">${Number(record.stars).toLocaleString("en-GB")} stars</span>` : ""}
       </div>
       <h3 class="repo-card__title"><a href="${escapeAttribute(withBase(`repos/${record.slug}/`))}">${escapeHtml(record.name)}</a></h3>
-      <p class="repo-card__detail">${escapeHtml(repositoryClaims(record).status)} ${escapeHtml(repositoryClaims(record).editorial)}</p>
+      ${detail ? `<p class="repo-card__detail">${escapeHtml(detail)}</p>` : ""}
       <p class="repo-card__summary">${escapeHtml(record.summary)}</p>
       <p class="repo-card__detail"><strong>Why it matters:</strong> ${escapeHtml(record.whyRelevant)}</p>
       <p class="repo-card__detail"><strong>Potential use:</strong> ${escapeHtml(record.potentialUse)}</p>
       <div class="tag-row">${(record.tags || []).map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`).join("")}</div>
       <div class="repo-card__footer">
-        <span>${escapeHtml(repositoryClaims(record).checked)}</span>
+        ${claims.checked ? `<span>${escapeHtml(claims.checked)}</span>` : ""}
         ${record.repoUrl ? `<a class="text-link" href="${escapeAttribute(record.repoUrl)}">Open repo</a>` : `<a class="text-link" href="${escapeAttribute(withBase(`repos/${record.slug}/`))}">Read dossier</a>`}
       </div>
     </div>

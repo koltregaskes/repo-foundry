@@ -32,6 +32,13 @@ test("a feed younger than one day does not warn", () => {
 });
 
 
+test("the fresh central export needs no per-source acquisition record", () => {
+  const { acquisition, ...feed } = feedAt(now.toISOString());
+  const assessment = assessRoutedFeedFreshness(feed, now);
+  assert.equal(assessment.warn, false);
+  assert.equal(assessment.hardFail, false);
+});
+
 test('a fresh empty feed does not warn', () => {
   const generated = new Date(now.getTime() - 12 * 60 * 60 * 1000).toISOString()
   const assessment = assessRoutedFeedFreshness({
@@ -53,9 +60,8 @@ test("a one-day-old feed warns before the three-day build gate", () => {
   assert.equal(assessment.warn, true);
   assert.equal(assessment.hardFail, false);
   assert.ok(assessment.ageDays < HARD_MAX_DAYS);
-  assert.match(formatReport(assessment), /Missing source: The 05:15 UTC refresh/);
-  assert.match(MISSING_SOURCE, /sources\.json/);
-  assert.match(MISSING_SOURCE, /sites\/repo-foundry\/content\/public\/generated/);
+  assert.match(formatReport(assessment), /Missing source: The Mac publisher/);
+  assert.match(MISSING_SOURCE, /central Repo Foundry news export/);
 });
 
 test("the scheduled workflow runs this check every day", () => {

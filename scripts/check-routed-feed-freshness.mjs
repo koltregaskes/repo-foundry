@@ -1,11 +1,10 @@
-import {coverageMessage} from '../src/lib/source-coverage.mjs';
 import {assertRoutedNewsFeed} from '../src/lib/routed-news.mjs';
 /**
  * Fails once the committed routed feed is a day old.
  *
  * The public build still refuses the feed at three days. This check runs on
- * a schedule so a missed refresh is visible before that gate. The refresh
- * workflow is what fetches sources and commits the feed.
+ * a schedule so a missed refresh is visible before that gate. The Mac publisher
+ * imports and commits the central export.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -22,19 +21,19 @@ export const FEED_PATH = path.resolve(
 export const WARN_AFTER_DAYS = 1;
 export const HARD_MAX_DAYS = 3;
 export const MISSING_SOURCE =
-  "The 05:15 UTC refresh fetches every source in the shared news sources.json and commits this file after a successful fetch, including an empty article list when nothing matches. Failed sources are reported by name while healthy sources still refresh the feed; if a majority fails or a required source fails, the file stays unchanged. A failing check means freshness or source coverage has not been established. Shared routing lists Repo Foundry as a destination (sites/repo-foundry/content/public/generated).";
+  "The Mac publisher imports the central Repo Foundry news export and commits the public snapshot.";
 
 export function assessRoutedFeedFreshness(feed, now = new Date()) {
   const provenance=assertRoutedNewsFeed(feed,{now,maxAgeDays:HARD_MAX_DAYS,allowStale:true});
   const generatedMs=new Date(provenance.generatedAt).getTime();
   const newestMs=provenance.newestItemAt?new Date(provenance.newestItemAt).getTime():generatedMs;
+  const degraded = Boolean(provenance.acquisition && provenance.acquisition.status !== "healthy");
   const ageDays=Math.max(new Date(now)-generatedMs,new Date(now)-newestMs)/86400000;
-  return {...provenance,ageDays,warn:ageDays>=WARN_AFTER_DAYS || provenance.acquisition?.status!=="healthy",hardFail:ageDays>HARD_MAX_DAYS || provenance.acquisition?.status!=="healthy"};
+  return {...provenance,ageDays,warn:ageDays>=WARN_AFTER_DAYS || degraded,hardFail:ageDays>HARD_MAX_DAYS || degraded};
 }
 
 export function formatReport(assessment) {
   return [
-    coverageMessage(assessment.acquisition),
     `Routed feed is ${assessment.ageDays.toFixed(1)} days old (generated ${assessment.generatedAt}, newest item ${assessment.newestItemAt ?? 'none (empty source)'}).`,
     `This check fails at ${WARN_AFTER_DAYS} day so a missed refresh is visible before the ${HARD_MAX_DAYS}-day build gate.`,
     `Missing source: ${MISSING_SOURCE}`,
