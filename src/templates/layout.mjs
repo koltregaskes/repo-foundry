@@ -1,3 +1,4 @@
+import { GOATCOUNTER_SCRIPT_URL, goatCounterEndpoint } from "../lib/privacy.mjs";
 import siteConfig from "../../site-config.json" with { type: "json" };
 export const CONTACT_EMAIL = siteConfig.contactEmail;
 export const SITE_URL = "https://koltregaskes.github.io/repo-foundry";
@@ -104,6 +105,8 @@ export function buildDocument({
   jsonLd = [],
   breadcrumbs = [],
 }) {
+  const analyticsEndpoint = audience === "public" ? goatCounterEndpoint : "";
+  const analyticsScriptOrigin = analyticsEndpoint ? ` ${new URL(GOATCOUNTER_SCRIPT_URL).origin}` : "";
   const utilityMarkup = utilityLinks.length
     ? `<div class="hub-utility">${utilityLinks
         .map((item) => `<a class="hub-utility__link" href="${escapeAttribute(item.href)}">${escapeHtml(item.label)}</a>`)
@@ -119,7 +122,7 @@ export function buildDocument({
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${analyticsScriptOrigin}; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'${analyticsEndpoint ? ` ${analyticsEndpoint}` : ""}; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeAttribute(description)}" />
@@ -237,6 +240,7 @@ export function buildDocument({
       </div>
     </aside>
     ${dataScript}
+    ${analyticsEndpoint ? `<script async src="${GOATCOUNTER_SCRIPT_URL}" data-goatcounter="${analyticsEndpoint}"></script>` : ""}
     <script src="assets/shell.js"></script>
     <script type="module" src="${escapeAttribute(scriptPath)}"></script>
   </body>

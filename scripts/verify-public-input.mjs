@@ -12,6 +12,7 @@ const provenance = compiled.sourceProvenance?.news;
 if (provenance?.consumerPath !== ROUTED_NEWS_PUBLIC_PATH) {
   throw new Error(`Public build did not record the routed news consumer path: ${ROUTED_NEWS_PUBLIC_PATH}`);
 }
+if (!provenance.consumedItems) throw new Error("The public news snapshot has no publishable updates.");
 if (compiled.news[0]?.url !== compileRoutedNewsFeed(routedNews).news[0]?.url) {
   throw new Error("Public build did not consume the newest routed news item.");
 }

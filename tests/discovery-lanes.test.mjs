@@ -23,6 +23,6 @@ test('every listing default actually renders cards after browser initialisation'
   assert.ok((root.innerHTML.match(/class="repo-card"/g)||[]).length>0,pageData.page+' empty default');
   assert.doesNotMatch(html,/Live signals/);assert.match(html,/class="repo-card/);
  }
- assert.match(buildTrendingPage(data),/Newest addition: 01 Jul 2026/);
+ assert.match(buildTrendingPage(data),/Newest addition: 1 July 2026/);
  const empty=buildTrendingPage(discoveryData({...source,repos:[]}));assert.match(empty,/No repositories in this view/);
 });
