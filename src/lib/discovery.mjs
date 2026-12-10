@@ -9,7 +9,10 @@ export function canonicalCategory(value) {
 }
 
 export function discoveryData(siteData) {
-  const repos = siteData.repos.map(repo => ({...repo, category: canonicalCategory(repo.category)}));
+  // Older snapshots contain GitHub API licence URLs. Publish only the licence identifier.
+  const repos = siteData.repos.map(({ licenseUrl, ...repo }) => ({
+    ...repo, category: canonicalCategory(repo.category),
+  }));
   const categories = Object.entries(categoryCopy).map(([name,copy]) => ({
     id: copy.id || slugify(name), name, shortLabel: copy.shortLabel,
     description: copy.description, count: repos.filter(repo => repo.category === name).length,

@@ -448,7 +448,11 @@ async function fetchText(url, fetchImpl, retries) {
 
 async function fetchSource(source, fetchImpl, retries) {
   if (!source?.url) throw new Error('source URL is missing')
-  const body = await fetchText(source.url, fetchImpl, retries)
+  // Older shared configs use arXiv's legacy RSS host. Use the documented RSS endpoint.
+  const url = source.adapter === 'rss'
+    ? source.url.replace(/^https:\/\/export\.arxiv\.org\/rss\//, 'https://rss.arxiv.org/rss/')
+    : source.url
+  const body = await fetchText(url, fetchImpl, retries)
   if (source.adapter === 'rss') return parseRss(body, source)
   if (source.adapter === 'html') return parseHtml(body, source)
   if (source.adapter === 'huggingnews') return parseHuggingNews(body, source)
