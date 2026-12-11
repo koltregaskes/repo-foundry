@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T20:53:55.643Z",
+  "generated": "2026-12-11T21:58:39.523Z",
   "site": "Repo Foundry",
   "acquisition": {
     "status": "healthy",
@@ -12,120 +12,120 @@
         "name": "TechCrunch AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-10T20:53:55.643Z",
-        "lastSuccessAt": "2026-12-10T20:53:55.643Z"
+        "attemptedAt": "2026-12-11T21:58:39.523Z",
+        "lastSuccessAt": "2026-12-11T21:58:39.523Z"
       },
       {
         "id": "the-verge-ai",
         "name": "The Verge AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-10T20:53:55.643Z",
-        "lastSuccessAt": "2026-12-10T20:53:55.643Z"
+        "attemptedAt": "2026-12-11T21:58:39.523Z",
+        "lastSuccessAt": "2026-12-11T21:58:39.523Z"
       },
       {
         "id": "ars-technica-ai",
         "name": "Ars Technica AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-10T20:53:55.643Z",
-        "lastSuccessAt": "2026-12-10T20:53:55.643Z"
+        "attemptedAt": "2026-12-11T21:58:39.523Z",
+        "lastSuccessAt": "2026-12-11T21:58:39.523Z"
       },
       {
         "id": "anthropic-news",
         "name": "Anthropic News",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-10T20:53:55.643Z",
-        "lastSuccessAt": "2026-12-10T20:53:55.643Z"
+        "attemptedAt": "2026-12-11T21:58:39.523Z",
+        "lastSuccessAt": "2026-12-11T21:58:39.523Z"
       },
       {
         "id": "deepmind-blog",
         "name": "Google DeepMind Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-10T20:53:55.643Z",
-        "lastSuccessAt": "2026-12-10T20:53:55.643Z"
+        "attemptedAt": "2026-12-11T21:58:39.523Z",
+        "lastSuccessAt": "2026-12-11T21:58:39.523Z"
       },
       {
         "id": "meta-ai-blog",
         "name": "Meta AI Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-10T20:53:55.643Z",
-        "lastSuccessAt": "2026-12-10T20:53:55.643Z"
+        "attemptedAt": "2026-12-11T21:58:39.523Z",
+        "lastSuccessAt": "2026-12-11T21:58:39.523Z"
       },
       {
         "id": "hugging-face-blog",
         "name": "Hugging Face Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-10T20:53:55.643Z",
-        "lastSuccessAt": "2026-12-10T20:53:55.643Z"
+        "attemptedAt": "2026-12-11T21:58:39.523Z",
+        "lastSuccessAt": "2026-12-11T21:58:39.523Z"
       },
       {
         "id": "huggingnews",
         "name": "HuggingNews",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-10T20:53:55.643Z",
-        "lastSuccessAt": "2026-12-10T20:53:55.643Z"
+        "attemptedAt": "2026-12-11T21:58:39.523Z",
+        "lastSuccessAt": "2026-12-11T21:58:39.523Z"
       },
       {
         "id": "mit-technology-review-ai",
         "name": "MIT Technology Review AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-10T20:53:55.643Z",
-        "lastSuccessAt": "2026-12-10T20:53:55.643Z"
+        "attemptedAt": "2026-12-11T21:58:39.523Z",
+        "lastSuccessAt": "2026-12-11T21:58:39.523Z"
       },
       {
         "id": "arxiv-cs-ai",
         "name": "arXiv cs.AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-10T20:53:55.643Z",
-        "lastSuccessAt": "2026-12-10T20:53:55.643Z"
+        "attemptedAt": "2026-12-11T21:58:39.523Z",
+        "lastSuccessAt": "2026-12-11T21:58:39.523Z"
       },
       {
         "id": "arxiv-cs-lg",
         "name": "arXiv cs.LG",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-10T20:53:55.643Z",
-        "lastSuccessAt": "2026-12-10T20:53:55.643Z"
+        "attemptedAt": "2026-12-11T21:58:39.523Z",
+        "lastSuccessAt": "2026-12-11T21:58:39.523Z"
       },
       {
         "id": "venturebeat-ai",
         "name": "VentureBeat AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-10T20:53:55.643Z",
-        "lastSuccessAt": "2026-12-10T20:53:55.643Z"
+        "attemptedAt": "2026-12-11T21:58:39.523Z",
+        "lastSuccessAt": "2026-12-11T21:58:39.523Z"
       },
       {
         "id": "digg-ai",
         "name": "Digg AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-10T20:53:55.643Z",
-        "lastSuccessAt": "2026-12-10T20:53:55.643Z"
+        "attemptedAt": "2026-12-11T21:58:39.523Z",
+        "lastSuccessAt": "2026-12-11T21:58:39.523Z"
       },
       {
         "id": "bens-bites",
         "name": "Ben's Bites",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-10T20:53:55.643Z",
-        "lastSuccessAt": "2026-12-10T20:53:55.643Z"
+        "attemptedAt": "2026-12-11T21:58:39.523Z",
+        "lastSuccessAt": "2026-12-11T21:58:39.523Z"
       }
     ]
   },
   "article_count": 1,
   "articles": [
     {
-      "title": "SpaceEval: A Multi-Sport Python Framework for Spatial Evaluation in Invasion Sports",
-      "url": "https://arxiv.org/abs/2603.06585",
+      "title": "Are You Human? An Adversarial Benchmark to Expose LLMs",
+      "url": "https://arxiv.org/abs/2410.09569",
       "source": "arXiv cs.AI",
       "tags": [
         "open_source",
@@ -136,11 +136,11 @@
         "open_source"
       ],
       "importance": 0.7,
-      "date": "2026-12-10T05:00:00.000Z",
-      "summary": "arXiv:2603.06585v3 Announce Type: replace-cross Abstract: Spatial decision-making is central to invasion sports, as players continuously create, occupy, and contest space through coordinated multi-agent behavior. However, computational methods for evaluating such behavior are often tightly coupled to a particular sport, data provider, or set of modeling assumptions, which limits reproducibility and reuse across datasets. We present SpaceEval, an open-source Python framework that separates data standardization from sport-specific spatial modeling. SpaceEval converts heterogeneous tracking and event data into a common representation and provides a shared interface for applying spatial evaluati",
+      "date": "2026-12-11T05:00:00.000Z",
+      "summary": "arXiv:2410.09569v3 Announce Type: replace-cross Abstract: Large Language Models (LLMs) have demonstrated an alarming ability to impersonate humans in conversation, raising concerns about their potential misuse in scams and deception. Humans have a right to know if they are conversing to an LLM. We evaluate text-based prompts designed as challenges to expose LLM imposters in real-time. To this end we compile and release an open-source benchmark dataset that includes 'implicit challenges' that exploit an LLM's instruction-following mechanism to cause role deviation, and 'exlicit challenges' that test an LLM's ability to perform simple tasks typically easy for humans but difficult for LLMs. Our",
       "category": "research-feed",
       "metadata": [
-        "cs.HC",
+        "cs.CL",
         "cs.AI"
       ]
     }
