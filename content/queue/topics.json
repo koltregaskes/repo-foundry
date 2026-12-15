@@ -1,0 +1,44 @@
+[
+  {
+    "day": 1,
+    "slug": "how-to-evaluate-a-trending-repository-past-its-star-count",
+    "title": "How to evaluate a trending repository past its star count",
+    "source_to_consult": "content/public/generated/news-feed-latest.json"
+  },
+  {
+    "day": 2,
+    "slug": "reading-a-repository-s-issue-response-patterns",
+    "title": "Reading a repository's issue response patterns",
+    "source_to_consult": "content/public/generated/news-feed-latest.json"
+  },
+  {
+    "day": 3,
+    "slug": "what-a-public-changelog-reveals-about-project-maintenance",
+    "title": "What a public changelog reveals about project maintenance",
+    "source_to_consult": "content/public/generated/news-feed-latest.json"
+  },
+  {
+    "day": 4,
+    "slug": "comparing-a-fork-with-its-upstream-repository",
+    "title": "Comparing a fork with its upstream repository",
+    "source_to_consult": "content/public/generated/news-feed-latest.json"
+  },
+  {
+    "day": 5,
+    "slug": "checking-whether-an-open-source-project-fits-your-licence-needs",
+    "title": "Checking whether an open-source project fits your licence needs",
+    "source_to_consult": "content/public/generated/news-feed-latest.json"
+  },
+  {
+    "day": 6,
+    "slug": "how-to-spot-activity-that-matters-after-a-launch-spike",
+    "title": "How to spot activity that matters after a launch spike",
+    "source_to_consult": "content/public/generated/news-feed-latest.json"
+  },
+  {
+    "day": 7,
+    "slug": "a-practical-checklist-for-trying-an-unfamiliar-repository",
+    "title": "A practical checklist for trying an unfamiliar repository",
+    "source_to_consult": "content/public/generated/news-feed-latest.json"
+  }
+]

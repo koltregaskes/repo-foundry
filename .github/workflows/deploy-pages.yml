@@ -30,7 +30,19 @@ jobs:
           node-version: "24.22.1"
 
       - name: Validate routed source and build public site
-        run: npm run verify:public-input && npm run build:public && npm run verify:public-boundary
+        run: npm run verify:public-input && npm run build:public
+
+      - name: Include published articles
+        run: python3 scripts/article-queue.py copy-public dist/public
+
+      - name: Verify the complete public artifact
+        run: npm run verify:public-boundary
+
+      - name: Include published articles
+        run: python3 scripts/article-queue.py copy-public dist/public
+
+      - name: Verify the complete public artifact
+        run: npm run verify:public-boundary
 
       - name: Check built SEO before uploading the live artifact
         run: python scripts/check-seo.py
