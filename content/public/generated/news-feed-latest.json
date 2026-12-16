@@ -1,126 +1,147 @@
 {
-  "generated": "2026-12-16T01:13:14.026Z",
+  "generated": "2026-12-16T15:58:57.463Z",
   "site": "Repo Foundry",
   "acquisition": {
-    "status": "degraded",
+    "status": "healthy",
     "attempted": 14,
-    "succeeded": 13,
-    "failed": 1,
+    "succeeded": 14,
+    "failed": 0,
     "sources": [
       {
         "id": "techcrunch-ai",
         "name": "TechCrunch AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T01:13:14.026Z",
-        "lastSuccessAt": "2026-12-16T01:13:14.026Z"
+        "attemptedAt": "2026-12-16T15:58:57.463Z",
+        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       },
       {
         "id": "the-verge-ai",
         "name": "The Verge AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T01:13:14.026Z",
-        "lastSuccessAt": "2026-12-16T01:13:14.026Z"
+        "attemptedAt": "2026-12-16T15:58:57.463Z",
+        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       },
       {
         "id": "ars-technica-ai",
         "name": "Ars Technica AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T01:13:14.026Z",
-        "lastSuccessAt": "2026-12-16T01:13:14.026Z"
+        "attemptedAt": "2026-12-16T15:58:57.463Z",
+        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       },
       {
         "id": "anthropic-news",
         "name": "Anthropic News",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T01:13:14.026Z",
-        "lastSuccessAt": "2026-12-16T01:13:14.026Z"
+        "attemptedAt": "2026-12-16T15:58:57.463Z",
+        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       },
       {
         "id": "deepmind-blog",
         "name": "Google DeepMind Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T01:13:14.026Z",
-        "lastSuccessAt": "2026-12-16T01:13:14.026Z"
+        "attemptedAt": "2026-12-16T15:58:57.463Z",
+        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       },
       {
         "id": "meta-ai-blog",
         "name": "Meta AI Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T01:13:14.026Z",
-        "lastSuccessAt": "2026-12-16T01:13:14.026Z"
+        "attemptedAt": "2026-12-16T15:58:57.463Z",
+        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       },
       {
         "id": "hugging-face-blog",
         "name": "Hugging Face Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T01:13:14.026Z",
-        "lastSuccessAt": "2026-12-16T01:13:14.026Z"
+        "attemptedAt": "2026-12-16T15:58:57.463Z",
+        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       },
       {
         "id": "huggingnews",
         "name": "HuggingNews",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T01:13:14.026Z",
-        "lastSuccessAt": "2026-12-16T01:13:14.026Z"
+        "attemptedAt": "2026-12-16T15:58:57.463Z",
+        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       },
       {
         "id": "mit-technology-review-ai",
         "name": "MIT Technology Review AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T01:13:14.026Z",
-        "lastSuccessAt": "2026-12-16T01:13:14.026Z"
+        "attemptedAt": "2026-12-16T15:58:57.463Z",
+        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       },
       {
         "id": "arxiv-cs-ai",
         "name": "arXiv cs.AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T01:13:14.026Z",
-        "lastSuccessAt": "2026-12-16T01:13:14.026Z"
+        "attemptedAt": "2026-12-16T15:58:57.463Z",
+        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       },
       {
         "id": "arxiv-cs-lg",
         "name": "arXiv cs.LG",
         "required": false,
-        "outcome": "failure",
-        "attemptedAt": "2026-12-16T01:13:14.026Z",
-        "lastSuccessAt": "2026-12-14T22:41:26.053Z"
+        "outcome": "success",
+        "attemptedAt": "2026-12-16T15:58:57.463Z",
+        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       },
       {
         "id": "venturebeat-ai",
         "name": "VentureBeat AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T01:13:14.026Z",
-        "lastSuccessAt": "2026-12-16T01:13:14.026Z"
+        "attemptedAt": "2026-12-16T15:58:57.463Z",
+        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       },
       {
         "id": "digg-ai",
         "name": "Digg AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T01:13:14.026Z",
-        "lastSuccessAt": "2026-12-16T01:13:14.026Z"
+        "attemptedAt": "2026-12-16T15:58:57.463Z",
+        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       },
       {
         "id": "bens-bites",
         "name": "Ben's Bites",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T01:13:14.026Z",
-        "lastSuccessAt": "2026-12-16T01:13:14.026Z"
+        "attemptedAt": "2026-12-16T15:58:57.463Z",
+        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       }
     ]
   },
-  "article_count": 0,
-  "articles": []
+  "article_count": 1,
+  "articles": [
+    {
+      "title": "Auto-Formulating Dynamic Programming Problems with Large Language Models",
+      "url": "https://arxiv.org/abs/2507.11737",
+      "source": "arXiv cs.AI",
+      "tags": [
+        "open_source",
+        "repo_update"
+      ],
+      "matching_tags": [
+        "repo_update",
+        "open_source"
+      ],
+      "importance": 0.7,
+      "date": "2026-12-16T05:00:00.000Z",
+      "summary": "arXiv:2507.11737v3 Announce Type: replace Abstract: Dynamic programming (DP) is a fundamental method in operations research, but formulating DP models has traditionally required expert knowledge of both the problem context and DP techniques. Large Language Models (LLMs) offer the potential to automate this process. However, DP problems pose unique challenges due to their potentially stochastic transitions and the limited availability of training data. These challenges make it difficult to apply LLMs developed for linear or integer programming to DP. We introduce DP-Bench, to our knowledge, the first benchmark covering a wide range of textbook-level DP problems to enable systematic evaluation",
+      "category": "research-feed",
+      "metadata": [
+        "cs.AI"
+      ]
+    }
+  ]
 }
