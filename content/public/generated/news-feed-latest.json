@@ -1,98 +1,98 @@
 {
-  "generated": "2026-12-16T15:58:57.463Z",
+  "generated": "2026-12-17T11:41:31.415Z",
   "site": "Repo Foundry",
   "acquisition": {
-    "status": "healthy",
+    "status": "degraded",
     "attempted": 14,
-    "succeeded": 14,
-    "failed": 0,
+    "succeeded": 13,
+    "failed": 1,
     "sources": [
       {
         "id": "techcrunch-ai",
         "name": "TechCrunch AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T15:58:57.463Z",
-        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
+        "attemptedAt": "2026-12-17T11:41:31.415Z",
+        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
       },
       {
         "id": "the-verge-ai",
         "name": "The Verge AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T15:58:57.463Z",
-        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
+        "attemptedAt": "2026-12-17T11:41:31.415Z",
+        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
       },
       {
         "id": "ars-technica-ai",
         "name": "Ars Technica AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T15:58:57.463Z",
-        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
+        "attemptedAt": "2026-12-17T11:41:31.415Z",
+        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
       },
       {
         "id": "anthropic-news",
         "name": "Anthropic News",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T15:58:57.463Z",
-        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
+        "attemptedAt": "2026-12-17T11:41:31.415Z",
+        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
       },
       {
         "id": "deepmind-blog",
         "name": "Google DeepMind Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T15:58:57.463Z",
-        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
+        "attemptedAt": "2026-12-17T11:41:31.415Z",
+        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
       },
       {
         "id": "meta-ai-blog",
         "name": "Meta AI Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T15:58:57.463Z",
-        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
+        "attemptedAt": "2026-12-17T11:41:31.415Z",
+        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
       },
       {
         "id": "hugging-face-blog",
         "name": "Hugging Face Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T15:58:57.463Z",
-        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
+        "attemptedAt": "2026-12-17T11:41:31.415Z",
+        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
       },
       {
         "id": "huggingnews",
         "name": "HuggingNews",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T15:58:57.463Z",
-        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
+        "attemptedAt": "2026-12-17T11:41:31.415Z",
+        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
       },
       {
         "id": "mit-technology-review-ai",
         "name": "MIT Technology Review AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T15:58:57.463Z",
-        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
+        "attemptedAt": "2026-12-17T11:41:31.415Z",
+        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
       },
       {
         "id": "arxiv-cs-ai",
         "name": "arXiv cs.AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T15:58:57.463Z",
-        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
+        "attemptedAt": "2026-12-17T11:41:31.415Z",
+        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
       },
       {
         "id": "arxiv-cs-lg",
         "name": "arXiv cs.LG",
         "required": false,
-        "outcome": "success",
-        "attemptedAt": "2026-12-16T15:58:57.463Z",
+        "outcome": "failure",
+        "attemptedAt": "2026-12-17T11:41:31.415Z",
         "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       },
       {
@@ -100,32 +100,32 @@
         "name": "VentureBeat AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T15:58:57.463Z",
-        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
+        "attemptedAt": "2026-12-17T11:41:31.415Z",
+        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
       },
       {
         "id": "digg-ai",
         "name": "Digg AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T15:58:57.463Z",
-        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
+        "attemptedAt": "2026-12-17T11:41:31.415Z",
+        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
       },
       {
         "id": "bens-bites",
         "name": "Ben's Bites",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-16T15:58:57.463Z",
-        "lastSuccessAt": "2026-12-16T15:58:57.463Z"
+        "attemptedAt": "2026-12-17T11:41:31.415Z",
+        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
       }
     ]
   },
-  "article_count": 1,
+  "article_count": 2,
   "articles": [
     {
-      "title": "Auto-Formulating Dynamic Programming Problems with Large Language Models",
-      "url": "https://arxiv.org/abs/2507.11737",
+      "title": "The World is Not Mono: Enabling Spatial Understanding in Large Audio-Language Models",
+      "url": "https://arxiv.org/abs/2601.02954",
       "source": "arXiv cs.AI",
       "tags": [
         "open_source",
@@ -136,10 +136,32 @@
         "open_source"
       ],
       "importance": 0.7,
-      "date": "2026-12-16T05:00:00.000Z",
-      "summary": "arXiv:2507.11737v3 Announce Type: replace Abstract: Dynamic programming (DP) is a fundamental method in operations research, but formulating DP models has traditionally required expert knowledge of both the problem context and DP techniques. Large Language Models (LLMs) offer the potential to automate this process. However, DP problems pose unique challenges due to their potentially stochastic transitions and the limited availability of training data. These challenges make it difficult to apply LLMs developed for linear or integer programming to DP. We introduce DP-Bench, to our knowledge, the first benchmark covering a wide range of textbook-level DP problems to enable systematic evaluation",
+      "date": "2026-12-17T05:00:00.000Z",
+      "summary": "arXiv:2601.02954v5 Announce Type: replace-cross Abstract: Large audio-language models have made rapid progress in recognizing what is present in an audio clip, yet spatial audio-language understanding still lacks a clear task interface. A model must identify sound events, decide where they occur, bind semantic and spatial attributes to the same auditory object, compare relations among multiple objects, and verify whether a scene-level answer is physically plausible. We formalize this capability as audio scene analysis (ASA), a three-level problem spanning atomic perception, relational integration, and cognitive reasoning. We propose The World is Not Mono (TWNM), a framework that uses physica",
       "category": "research-feed",
       "metadata": [
+        "cs.SD",
+        "cs.AI"
+      ]
+    },
+    {
+      "title": "AdapTools: Adaptive Tool-based Indirect Prompt Injection Attacks on Agentic LLMs",
+      "url": "https://arxiv.org/abs/2602.20720",
+      "source": "arXiv cs.AI",
+      "tags": [
+        "open_source",
+        "repo_update"
+      ],
+      "matching_tags": [
+        "repo_update",
+        "open_source"
+      ],
+      "importance": 0.7,
+      "date": "2026-12-17T05:00:00.000Z",
+      "summary": "arXiv:2602.20720v2 Announce Type: replace-cross Abstract: As open-source large language models (LLMs) become increasingly powerful, they are rapidly evolving into Agentic LLMs capable of automating complex daily tasks. However, this paradigm shift entails severe security risks, as the agents' necessary integration with external real-time data sources creates a direct pathway for indirect prompt injection (IPI) attacks. Existing attack methods are limited by their reliance on static patterns and evaluation on simple language models, failing to address the fast-evolving nature of modern Agentic LLMs. We introduce AdapTools, a novel adaptive IPI attack framework that selects stealthier attack t",
+      "category": "research-feed",
+      "metadata": [
+        "cs.CR",
         "cs.AI"
       ]
     }
