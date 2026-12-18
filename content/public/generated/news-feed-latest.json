@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T11:41:31.415Z",
+  "generated": "2026-12-18T11:20:14.576Z",
   "site": "Repo Foundry",
   "acquisition": {
     "status": "degraded",
@@ -12,87 +12,87 @@
         "name": "TechCrunch AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-17T11:41:31.415Z",
-        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
+        "attemptedAt": "2026-12-18T11:20:14.576Z",
+        "lastSuccessAt": "2026-12-18T11:20:14.576Z"
       },
       {
         "id": "the-verge-ai",
         "name": "The Verge AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-17T11:41:31.415Z",
-        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
+        "attemptedAt": "2026-12-18T11:20:14.576Z",
+        "lastSuccessAt": "2026-12-18T11:20:14.576Z"
       },
       {
         "id": "ars-technica-ai",
         "name": "Ars Technica AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-17T11:41:31.415Z",
-        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
+        "attemptedAt": "2026-12-18T11:20:14.576Z",
+        "lastSuccessAt": "2026-12-18T11:20:14.576Z"
       },
       {
         "id": "anthropic-news",
         "name": "Anthropic News",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-17T11:41:31.415Z",
-        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
+        "attemptedAt": "2026-12-18T11:20:14.576Z",
+        "lastSuccessAt": "2026-12-18T11:20:14.576Z"
       },
       {
         "id": "deepmind-blog",
         "name": "Google DeepMind Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-17T11:41:31.415Z",
-        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
+        "attemptedAt": "2026-12-18T11:20:14.576Z",
+        "lastSuccessAt": "2026-12-18T11:20:14.576Z"
       },
       {
         "id": "meta-ai-blog",
         "name": "Meta AI Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-17T11:41:31.415Z",
-        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
+        "attemptedAt": "2026-12-18T11:20:14.576Z",
+        "lastSuccessAt": "2026-12-18T11:20:14.576Z"
       },
       {
         "id": "hugging-face-blog",
         "name": "Hugging Face Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-17T11:41:31.415Z",
-        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
+        "attemptedAt": "2026-12-18T11:20:14.576Z",
+        "lastSuccessAt": "2026-12-18T11:20:14.576Z"
       },
       {
         "id": "huggingnews",
         "name": "HuggingNews",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-17T11:41:31.415Z",
-        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
+        "attemptedAt": "2026-12-18T11:20:14.576Z",
+        "lastSuccessAt": "2026-12-18T11:20:14.576Z"
       },
       {
         "id": "mit-technology-review-ai",
         "name": "MIT Technology Review AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-17T11:41:31.415Z",
-        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
+        "attemptedAt": "2026-12-18T11:20:14.576Z",
+        "lastSuccessAt": "2026-12-18T11:20:14.576Z"
       },
       {
         "id": "arxiv-cs-ai",
         "name": "arXiv cs.AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-17T11:41:31.415Z",
-        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
+        "attemptedAt": "2026-12-18T11:20:14.576Z",
+        "lastSuccessAt": "2026-12-18T11:20:14.576Z"
       },
       {
         "id": "arxiv-cs-lg",
         "name": "arXiv cs.LG",
         "required": false,
         "outcome": "failure",
-        "attemptedAt": "2026-12-17T11:41:31.415Z",
+        "attemptedAt": "2026-12-18T11:20:14.576Z",
         "lastSuccessAt": "2026-12-16T15:58:57.463Z"
       },
       {
@@ -100,32 +100,32 @@
         "name": "VentureBeat AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-17T11:41:31.415Z",
-        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
+        "attemptedAt": "2026-12-18T11:20:14.576Z",
+        "lastSuccessAt": "2026-12-18T11:20:14.576Z"
       },
       {
         "id": "digg-ai",
         "name": "Digg AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-17T11:41:31.415Z",
-        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
+        "attemptedAt": "2026-12-18T11:20:14.576Z",
+        "lastSuccessAt": "2026-12-18T11:20:14.576Z"
       },
       {
         "id": "bens-bites",
         "name": "Ben's Bites",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-17T11:41:31.415Z",
-        "lastSuccessAt": "2026-12-17T11:41:31.415Z"
+        "attemptedAt": "2026-12-18T11:20:14.576Z",
+        "lastSuccessAt": "2026-12-18T11:20:14.576Z"
       }
     ]
   },
-  "article_count": 2,
+  "article_count": 1,
   "articles": [
     {
-      "title": "The World is Not Mono: Enabling Spatial Understanding in Large Audio-Language Models",
-      "url": "https://arxiv.org/abs/2601.02954",
+      "title": "MaxShapley: Towards Fair Context Attribution for Generative Search",
+      "url": "https://arxiv.org/abs/2512.05958",
       "source": "arXiv cs.AI",
       "tags": [
         "open_source",
@@ -136,32 +136,11 @@
         "open_source"
       ],
       "importance": 0.7,
-      "date": "2026-12-17T05:00:00.000Z",
-      "summary": "arXiv:2601.02954v5 Announce Type: replace-cross Abstract: Large audio-language models have made rapid progress in recognizing what is present in an audio clip, yet spatial audio-language understanding still lacks a clear task interface. A model must identify sound events, decide where they occur, bind semantic and spatial attributes to the same auditory object, compare relations among multiple objects, and verify whether a scene-level answer is physically plausible. We formalize this capability as audio scene analysis (ASA), a three-level problem spanning atomic perception, relational integration, and cognitive reasoning. We propose The World is Not Mono (TWNM), a framework that uses physica",
+      "date": "2026-12-18T05:00:00.000Z",
+      "summary": "arXiv:2512.05958v3 Announce Type: replace-cross Abstract: Generative search engines based on large language models (LLMs) are replacing traditional search, fundamentally changing how information providers are compensated. To sustain this ecosystem, we need fair mechanisms to attribute and compensate content providers based on their contributions to generated answers. We introduce MaxShapley, an efficient algorithm for fair credit attribution in generative search pipelines that retrieve external sources before generation. MaxShapley is a special case of the celebrated Shapley value; it leverages a decomposable max-sum utility function to compute attributions with polynomial-time computation i",
       "category": "research-feed",
       "metadata": [
-        "cs.SD",
-        "cs.AI"
-      ]
-    },
-    {
-      "title": "AdapTools: Adaptive Tool-based Indirect Prompt Injection Attacks on Agentic LLMs",
-      "url": "https://arxiv.org/abs/2602.20720",
-      "source": "arXiv cs.AI",
-      "tags": [
-        "open_source",
-        "repo_update"
-      ],
-      "matching_tags": [
-        "repo_update",
-        "open_source"
-      ],
-      "importance": 0.7,
-      "date": "2026-12-17T05:00:00.000Z",
-      "summary": "arXiv:2602.20720v2 Announce Type: replace-cross Abstract: As open-source large language models (LLMs) become increasingly powerful, they are rapidly evolving into Agentic LLMs capable of automating complex daily tasks. However, this paradigm shift entails severe security risks, as the agents' necessary integration with external real-time data sources creates a direct pathway for indirect prompt injection (IPI) attacks. Existing attack methods are limited by their reliance on static patterns and evaluation on simple language models, failing to address the fast-evolving nature of modern Agentic LLMs. We introduce AdapTools, a novel adaptive IPI attack framework that selects stealthier attack t",
-      "category": "research-feed",
-      "metadata": [
-        "cs.CR",
+        "cs.LG",
         "cs.AI"
       ]
     }
