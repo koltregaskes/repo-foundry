@@ -1,126 +1,169 @@
 {
-  "generated": "2026-12-04T05:57:56.342Z",
+  "generated": "2026-12-21T12:59:47.593Z",
   "site": "Repo Foundry",
   "acquisition": {
-    "status": "degraded",
+    "status": "healthy",
     "attempted": 14,
-    "succeeded": 12,
-    "failed": 2,
+    "succeeded": 14,
+    "failed": 0,
     "sources": [
       {
         "id": "techcrunch-ai",
         "name": "TechCrunch AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-04T05:57:56.342Z",
-        "lastSuccessAt": "2026-12-04T05:57:56.342Z"
+        "attemptedAt": "2026-12-21T12:59:47.593Z",
+        "lastSuccessAt": "2026-12-21T12:59:47.593Z"
       },
       {
         "id": "the-verge-ai",
         "name": "The Verge AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-04T05:57:56.342Z",
-        "lastSuccessAt": "2026-12-04T05:57:56.342Z"
+        "attemptedAt": "2026-12-21T12:59:47.593Z",
+        "lastSuccessAt": "2026-12-21T12:59:47.593Z"
       },
       {
         "id": "ars-technica-ai",
         "name": "Ars Technica AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-04T05:57:56.342Z",
-        "lastSuccessAt": "2026-12-04T05:57:56.342Z"
+        "attemptedAt": "2026-12-21T12:59:47.593Z",
+        "lastSuccessAt": "2026-12-21T12:59:47.593Z"
       },
       {
         "id": "anthropic-news",
         "name": "Anthropic News",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-04T05:57:56.342Z",
-        "lastSuccessAt": "2026-12-04T05:57:56.342Z"
+        "attemptedAt": "2026-12-21T12:59:47.593Z",
+        "lastSuccessAt": "2026-12-21T12:59:47.593Z"
       },
       {
         "id": "deepmind-blog",
         "name": "Google DeepMind Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-04T05:57:56.342Z",
-        "lastSuccessAt": "2026-12-04T05:57:56.342Z"
+        "attemptedAt": "2026-12-21T12:59:47.593Z",
+        "lastSuccessAt": "2026-12-21T12:59:47.593Z"
       },
       {
         "id": "meta-ai-blog",
         "name": "Meta AI Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-04T05:57:56.342Z",
-        "lastSuccessAt": "2026-12-04T05:57:56.342Z"
+        "attemptedAt": "2026-12-21T12:59:47.593Z",
+        "lastSuccessAt": "2026-12-21T12:59:47.593Z"
       },
       {
         "id": "hugging-face-blog",
         "name": "Hugging Face Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-04T05:57:56.342Z",
-        "lastSuccessAt": "2026-12-04T05:57:56.342Z"
+        "attemptedAt": "2026-12-21T12:59:47.593Z",
+        "lastSuccessAt": "2026-12-21T12:59:47.593Z"
       },
       {
         "id": "huggingnews",
         "name": "HuggingNews",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-04T05:57:56.342Z",
-        "lastSuccessAt": "2026-12-04T05:57:56.342Z"
+        "attemptedAt": "2026-12-21T12:59:47.593Z",
+        "lastSuccessAt": "2026-12-21T12:59:47.593Z"
       },
       {
         "id": "mit-technology-review-ai",
         "name": "MIT Technology Review AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-04T05:57:56.342Z",
-        "lastSuccessAt": "2026-12-04T05:57:56.342Z"
+        "attemptedAt": "2026-12-21T12:59:47.593Z",
+        "lastSuccessAt": "2026-12-21T12:59:47.593Z"
       },
       {
         "id": "arxiv-cs-ai",
         "name": "arXiv cs.AI",
         "required": false,
-        "outcome": "failure",
-        "attemptedAt": "2026-12-04T05:57:56.342Z",
-        "lastSuccessAt": "2026-12-01T23:54:43.778Z"
+        "outcome": "success",
+        "attemptedAt": "2026-12-21T12:59:47.593Z",
+        "lastSuccessAt": "2026-12-21T12:59:47.593Z"
       },
       {
         "id": "arxiv-cs-lg",
         "name": "arXiv cs.LG",
         "required": false,
-        "outcome": "failure",
-        "attemptedAt": "2026-12-04T05:57:56.342Z",
-        "lastSuccessAt": "2026-12-01T23:54:43.778Z"
+        "outcome": "success",
+        "attemptedAt": "2026-12-21T12:59:47.593Z",
+        "lastSuccessAt": "2026-12-21T12:59:47.593Z"
       },
       {
         "id": "venturebeat-ai",
         "name": "VentureBeat AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-04T05:57:56.342Z",
-        "lastSuccessAt": "2026-12-04T05:57:56.342Z"
+        "attemptedAt": "2026-12-21T12:59:47.593Z",
+        "lastSuccessAt": "2026-12-21T12:59:47.593Z"
       },
       {
         "id": "digg-ai",
         "name": "Digg AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-04T05:57:56.342Z",
-        "lastSuccessAt": "2026-12-04T05:57:56.342Z"
+        "attemptedAt": "2026-12-21T12:59:47.593Z",
+        "lastSuccessAt": "2026-12-21T12:59:47.593Z"
       },
       {
         "id": "bens-bites",
         "name": "Ben's Bites",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-04T05:57:56.342Z",
-        "lastSuccessAt": "2026-12-04T05:57:56.342Z"
+        "attemptedAt": "2026-12-21T12:59:47.593Z",
+        "lastSuccessAt": "2026-12-21T12:59:47.593Z"
       }
     ]
   },
-  "article_count": 0,
-  "articles": []
+  "article_count": 2,
+  "articles": [
+    {
+      "title": "Let Models Speak Ciphers: Multiagent Debate through Embeddings",
+      "url": "https://arxiv.org/abs/2310.06272",
+      "source": "arXiv cs.AI",
+      "tags": [
+        "open_source",
+        "repo_update"
+      ],
+      "matching_tags": [
+        "repo_update",
+        "open_source"
+      ],
+      "importance": 0.7,
+      "date": "2026-12-21T05:00:00.000Z",
+      "summary": "arXiv:2310.06272v3 Announce Type: replace-cross Abstract: Discussion and debate among Large Language Models (LLMs) have gained considerable attention due to their potential to enhance the reasoning ability of LLMs. Although natural language is an obvious choice for communication due to LLM's language understanding capability, the token sampling step needed when generating natural language poses a potential risk of information loss, as it uses only one token to represent the model's belief across the entire vocabulary. In this paper, we introduce a communication regime named CIPHER (Communicative Inter-Model Protocol Through Embedding Representation) to address this issue. Specifically, we re",
+      "category": "research-feed",
+      "metadata": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ]
+    },
+    {
+      "title": "SimPersona: Learning Discrete Buyer Personas from Raw Clickstreams for Grounded E-Commerce Agents",
+      "url": "https://arxiv.org/abs/2605.14205",
+      "source": "arXiv cs.AI",
+      "tags": [
+        "open_source",
+        "repo_update"
+      ],
+      "matching_tags": [
+        "repo_update",
+        "open_source"
+      ],
+      "importance": 0.7,
+      "date": "2026-12-21T05:00:00.000Z",
+      "summary": "arXiv:2605.14205v3 Announce Type: replace Abstract: Large language model (LLM)-based web agents can navigate live storefronts, yet often collapse to a single average buyer policy, failing to capture the heterogeneous, distributional nature of real buyer populations. Existing personalization relies on hand-crafted prompt-based personas that are brittle, hard to scale, and unable to faithfully represent population-level behavior. We introduce SimPersona, a framework that learns discrete buyer types from historical traffic and exposes them to LLM agents as compact persona tokens. From raw clickstreams, a behavior-aware vector-quantized variational autoencoder (VQ-VAE) induces a discrete buyer-t",
+      "category": "research-feed",
+      "metadata": [
+        "cs.AI"
+      ]
+    }
+  ]
 }
