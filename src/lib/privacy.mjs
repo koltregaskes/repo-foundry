@@ -2,6 +2,7 @@
 export const PRIVACY_UPDATED = '2026-12-21';
 export const RESOURCE_HOSTS = [];
 export const NAVIGATION_HOSTS = [
+  "arxiv.org",
   "www.digg.com",
   "huggingface.co",
   "arstechnica.com",
