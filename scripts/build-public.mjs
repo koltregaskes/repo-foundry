@@ -19,7 +19,7 @@ import {
 } from "../src/templates/public.mjs";
 import { compilePublicSiteData } from "../src/lib/compile.mjs";
 import { PUBLIC_DIST_ROOT, PUBLIC_GENERATED_ROOT, ROUTED_NEWS_PATH } from "../src/lib/constants.mjs";
-import { copyFile, ensureDir, readJson, removeDir, writeJson, writeText } from "../src/lib/io.mjs";
+import { copyDirectory, copyFile, ensureDir, readJson, removeDir, writeJson, writeText } from "../src/lib/io.mjs";
 import { applyRoutedNewsFeed } from "../src/lib/routed-news.mjs";
 
 const allowStaleRoutedNews = process.argv.includes(
@@ -56,6 +56,8 @@ await ensureDir(path.join(PUBLIC_DIST_ROOT, "data"));
 
 await copyFile(path.join(process.cwd(), "src", "assets", "shared.css"), path.join(PUBLIC_DIST_ROOT, "assets", "shared.css"));
 await copyFile(path.join(process.cwd(), "src", "assets", "tokens.css"), path.join(PUBLIC_DIST_ROOT, "assets", "tokens.css"));
+await copyFile(path.join(process.cwd(), "src", "assets", "fonts.css"), path.join(PUBLIC_DIST_ROOT, "assets", "fonts.css"));
+await copyDirectory(path.join(process.cwd(), "src", "assets", "fonts"), path.join(PUBLIC_DIST_ROOT, "assets", "fonts"));
 await copyFile(path.join(process.cwd(), "src", "assets", "shell.js"), path.join(PUBLIC_DIST_ROOT, "assets", "shell.js"));
 await copyFile(path.join(process.cwd(), "src", "assets", "favicon.svg"), path.join(PUBLIC_DIST_ROOT, "assets", "favicon.svg"));
 await copyFile(path.join(process.cwd(), "src/assets/repo-claims.mjs"), path.join(PUBLIC_DIST_ROOT, "assets/repo-claims.mjs"));

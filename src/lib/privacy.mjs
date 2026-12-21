@@ -1,6 +1,6 @@
 // Fixed, reviewed disclosure list. New build output cannot authorise itself.
-export const PRIVACY_UPDATED = '2026-11-16';
-export const RESOURCE_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+export const PRIVACY_UPDATED = '2026-12-21';
+export const RESOURCE_HOSTS = [];
 export const NAVIGATION_HOSTS = [
   "www.digg.com",
   "huggingface.co",
@@ -13,7 +13,6 @@ export const NAVIGATION_HOSTS = [
   "ico.org.uk",
   "koltregaskes.com",
   "koltregaskesphotography.com",
-  "policies.google.com",
   "schema.org",
   "theairesourcehub.com",
   "x.com",
