@@ -123,7 +123,6 @@ function repoRecord(item, generatedAt) {
     archived: typeof item.archived === "boolean" ? item.archived : null,
     pushedAt: item.pushedAt || null,
     licenseSpdx: item.licenseSpdx || null,
-    licenseUrl: item.licenseUrl || null,
     upstreamDescription: typeof item.upstreamDescription === "string" ? item.upstreamDescription : null,
     featured: item.extractionStatus === "shortlisted" || Number(item.stars || 0) >= 100000,
   };
