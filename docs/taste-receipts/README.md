@@ -25,3 +25,16 @@ This directory stores the machine-readable Quality receipt for the `repo-foundry
 ## Honest review status
 
 `review.status` stays `pending_independent_review` until an independent reviewer signs off on the exact `output_revision` and updates `review.status` to `ACCEPT` with `review.reviewer` populated. Automated validation never counts as an independent `ACCEPT`.
+
+## Refresh after a release change
+
+Commit the release inputs first. Reread the Taste DNA and update `rules_read` if its
+rules changed. Run `npm run refresh:taste-receipt` and commit the receipt in a
+follow-up commit. The command records the input commit and the Taste DNA blob,
+recomputes both digests and clears prior independent review. A later checkout can
+have a different SHA while carrying identical release inputs.
+
+The manifest covers tracked inputs in the Pages build, including the current
+repository data, routed news and bundled fonts. Update `release_paths` when the
+build gains or loses an input. Local workspace data used by the compiler fallback
+is outside the Pages build.

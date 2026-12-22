@@ -13,6 +13,7 @@
     "build:public-boundary": "node ./scripts/build-public.mjs --allow-stale-routed-news-for-boundary-scan",
     "verify:public-input": "node ./scripts/verify-public-input.mjs",
     "verify:public-boundary": "node ./scripts/verify-public-boundary.mjs",
+    "refresh:taste-receipt": "node ./scripts/refresh-taste-receipt.mjs",
     "test": "node --test ./tests/*.test.mjs",
     "validate:public": "npm test && npm run verify:public-input && npm run build:public && npm run verify:public-boundary",
     "build:internal": "node ./scripts/build-internal.mjs",
