@@ -35,6 +35,8 @@ await ensureDir(path.join(INTERNAL_RUNTIME_ROOT, "knowledge"));
 await ensureDir(path.join(INTERNAL_RUNTIME_ROOT, "logs"));
 
 await copyFile(path.join(process.cwd(), "src", "assets", "shared.css"), path.join(INTERNAL_RUNTIME_ROOT, "assets", "shared.css"));
+await copyFile(path.join(process.cwd(), "src", "assets", "fonts.css"), path.join(INTERNAL_RUNTIME_ROOT, "assets", "fonts.css"));
+await copyDirectory(path.join(process.cwd(), "src", "assets", "fonts"), path.join(INTERNAL_RUNTIME_ROOT, "assets", "fonts"));
 await copyFile(path.join(process.cwd(), "src", "assets", "shell.js"), path.join(INTERNAL_RUNTIME_ROOT, "assets", "shell.js"));
 await copyFile(path.join(process.cwd(), "src", "assets", "favicon.svg"), path.join(INTERNAL_RUNTIME_ROOT, "assets", "favicon.svg"));
 await copyFile(path.join(process.cwd(), "src", "assets", "internal-app.js"), path.join(INTERNAL_RUNTIME_ROOT, "assets", "internal-app.js"));

@@ -890,14 +890,14 @@ export function buildContactPage(siteData, baseHref = "../") {
 
 export function buildPrivacyPage(siteData, baseHref = '../') {
   const content = `<section class="content-section">
-    <p>Last updated: <time datetime="${PRIVACY_UPDATED}">16 November 2026</time>.</p>
+    <p>Last updated: <time datetime="${PRIVACY_UPDATED}">21 December 2026</time>.</p>
     <h2>Who runs this site</h2>
     <p>Repo Foundry is run by Kol Tregaskes. For privacy requests, use the <a href="contact/">existing contact route</a> or email <a href="mailto:${escapeAttribute(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a>.</p>
     <h2>Hosting and request logs</h2>
     <p>This build is prepared for GitHub Pages. GitHub may record visitors' IP addresses and request information for security when the site is served. We have not verified the host's log retention period. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages hosting information</a>. A Cloudflare proxy is a proposal only; it is not an active part of this build.</p>
     <h2>Third-party resources</h2>
-    <p>Pages request a Google Fonts stylesheet from <code data-privacy-host="fonts.googleapis.com">fonts.googleapis.com</code> and font files from <code data-privacy-host="fonts.gstatic.com">fonts.gstatic.com</code>. These requests, including preconnections, disclose connection information such as your IP address and may include browser and referrer information. See <a href="https://policies.google.com/privacy">Google's privacy information</a>.</p>
-    <p>Styles, scripts, the favicon and social preview image are served from this site's own origin. This build does not request GitHub avatars or remote repository images: repository posters use text and CSS. Repository data contains locally generated SVG previews, rather than a GitHub image service. A future remote image host must be disclosed before it is enabled.</p>
+    <p>Fonts are self-hosted: the typefaces are served as files from this site's own origin, so pages make no font requests to third parties and no preconnections disclose connection information to a font service.</p>
+    <p>Styles, scripts, the favicon, fonts and social preview image are served from this site's own origin. This build does not request GitHub avatars or remote repository images: repository posters use text and CSS. Repository data contains locally generated SVG previews, rather than a GitHub image service. A future remote image host must be disclosed before it is enabled.</p>
     <h2>Links and structured data</h2>
     <p>External links open other services only when followed. Structured data also names external destinations and the schema vocabulary; it does not load them as page resources. These destinations have their own privacy practices. Navigation permission never authorises an image, script, font, preload, manifest or tracking request to the same host.</p>
     <ul>${NAVIGATION_HOSTS.map(host=>`<li><code data-privacy-navigation-host="${escapeAttribute(host)}">${escapeHtml(host)}</code></li>`).join('')}</ul>

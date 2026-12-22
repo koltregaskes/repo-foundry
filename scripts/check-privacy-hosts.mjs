@@ -49,7 +49,6 @@ export async function inspectPrivacyHosts(root) {
   const notice=await fs.readFile(path.join(root,'privacy/index.html'),'utf8');
   const declared=attribute=>new Set([...notice.matchAll(new RegExp('<code\\b[^>]*'+attribute+'="([a-z0-9.-]+)"[^>]*>\\s*\\1\\s*</code>','g'))].map(match=>match[1]));
   const resources=declared('data-privacy-host'),navigation=declared('data-privacy-navigation-host');
-  if(!resources.size)throw Error('Notice must visibly list resource hosts');
   const baseURL='https://koltregaskes.github.io/repo-foundry/',own=new URL(baseURL).hostname;
   let mentions=[];
   try{mentions=validateMentions(JSON.parse(await fs.readFile(path.join(root,'privacy-non-request-mentions.json'),'utf8')));}catch(error){if(error.code!=='ENOENT')throw Error('Invalid non-request mention allowlist');}
