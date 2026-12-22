@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.1",
+  "item_id": "website:repo-foundry:public-site",
+  "repo": "koltregaskes/repo-foundry",
+  "tracking_issue": "https://github.com/koltregaskes/rooms-os-hub/issues/2775",
+  "parent_issue": "https://github.com/koltregaskes/rooms-os-hub/issues/265",
+  "output_revision": "63cda6a024924f513dc205804d9b74ebf3266dc1",
+  "release_paths": [
+    "scripts/build-public.mjs",
+    "site-config.json",
+    "src/assets/favicon.svg",
+    "src/assets/fonts.css",
+    "src/assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+    "src/assets/fonts/fC1_PZJEZG-e9gHhdI4-NBbfd2ys3SjJCx1czNDuDJAM2w.woff2",
+    "src/assets/fonts/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+    "src/assets/og-card.png",
+    "src/assets/public-app.js",
+    "src/assets/repo-claims.mjs",
+    "src/assets/shared.css",
+    "src/assets/shell.js",
+    "src/assets/tokens.css",
+    "src/lib/compile.mjs",
+    "src/lib/discovery.mjs",
+    "src/lib/manual-content.mjs",
+    "src/lib/privacy.mjs",
+    "src/lib/routed-news.mjs",
+    "src/templates/layout.mjs",
+    "src/templates/public.mjs"
+  ],
+  "release_paths_digest": "fbf56a8eb340d5d697a77f248bf1c7fe8d9bfa5d52ebf3fc4b04e7c49e2e785f",
+  "release_workflows": [
+    ".github/workflows/deploy-pages.yml",
+    ".github/workflows/validate.yml"
+  ],
+  "taste_dna_source": "DESIGN.md",
+  "taste_dna_revision": "51b85271088fbf25660b70a04ace20dc46afcd79",
+  "taste_dna_digest": "18e0779cbeac3f184766953d61ff9cec500c16849113642a75de7584331fe3aa",
+  "rules_read": [
+    "Curated editorial direction for high-signal open-source repositories, not a SaaS dashboard or generic awesome list.",
+    "Two visitor-selectable skins (HUD default and Terminal operator mode) with five accent choices persisted in localStorage.",
+    "Canonical design tokens in src/assets/tokens.css; no component hard-codes accent colours and components consume var(--accent), var(--accent-soft), and var(--accent-glow).",
+    "Short purposeful motion: 180-400ms UI transitions, 38s scoreboard ticker, reduced-motion mode pauses or cuts non-essential movement, and no bounce, confetti, autoplay video, or aggressive parallax.",
+    "Agent readiness outputs in dist/public/: Organization and WebSite JSON-LD on home, SoftwareSourceCode on repo dossiers, Dataset on visualisations, CollectionPage and ItemList on browse surfaces, AboutPage and ContactPage on their routes, plus sitemap.xml, robots.txt, and llms.txt."
+  ],
+  "matching": {
+    "lookup_keys": [
+      "item_id",
+      "repo",
+      "output_revision",
+      "release_paths_digest",
+      "taste_dna_source",
+      "taste_dna_digest"
+    ],
+    "manifest_format": "sha256sum of sorted '<sha256>  <relative_path>\\n' lines across release_paths",
+    "verify_command": "node scripts/check-taste-receipt.mjs --check-repo --repo-root . --shipped-revision <git-sha>"
+  },
+  "review": {
+    "status": "pending_independent_review",
+    "output_revision": "63cda6a024924f513dc205804d9b74ebf3266dc1",
+    "reviewer": null,
+    "recorded_at": "2026-12-22T15:21:12.820Z",
+    "note": "Independent review is pending."
+  }
+}
