@@ -4,7 +4,7 @@
   "repo": "koltregaskes/repo-foundry",
   "tracking_issue": "https://github.com/koltregaskes/rooms-os-hub/issues/2775",
   "parent_issue": "https://github.com/koltregaskes/rooms-os-hub/issues/265",
-  "output_revision": "37667eaae68b3f15c489adb818679117293fd68b",
+  "output_revision": "63cda6a024924f513dc205804d9b74ebf3266dc1",
   "release_paths": [
     "scripts/build-public.mjs",
     "site-config.json",
@@ -27,7 +27,7 @@
     "src/templates/layout.mjs",
     "src/templates/public.mjs"
   ],
-  "release_paths_digest": "ed68cdcd7b4c158b7aa183cf836e5e4845c731fa96d12ff59d72d5e595857ad8",
+  "release_paths_digest": "fbf56a8eb340d5d697a77f248bf1c7fe8d9bfa5d52ebf3fc4b04e7c49e2e785f",
   "release_workflows": [
     ".github/workflows/deploy-pages.yml",
     ".github/workflows/validate.yml"
@@ -56,9 +56,9 @@
   },
   "review": {
     "status": "pending_independent_review",
-    "output_revision": "37667eaae68b3f15c489adb818679117293fd68b",
+    "output_revision": "63cda6a024924f513dc205804d9b74ebf3266dc1",
     "reviewer": null,
-    "recorded_at": "2026-12-22T15:15:46.961Z",
+    "recorded_at": "2026-12-22T15:21:12.820Z",
     "note": "Independent review is pending."
   }
 }
