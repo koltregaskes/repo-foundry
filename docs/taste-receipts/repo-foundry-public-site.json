@@ -4,7 +4,7 @@
   "repo": "koltregaskes/repo-foundry",
   "tracking_issue": "https://github.com/koltregaskes/rooms-os-hub/issues/2775",
   "parent_issue": "https://github.com/koltregaskes/rooms-os-hub/issues/265",
-  "output_revision": "48073afb9d8ea2970c2d90cbcef17205016e1f3f",
+  "output_revision": "37667eaae68b3f15c489adb818679117293fd68b",
   "release_paths": [
     "content/public/generated/news-feed-latest.json",
     "content/public/generated/site-data.json",
@@ -37,7 +37,7 @@
     "src/templates/layout.mjs",
     "src/templates/public.mjs"
   ],
-  "release_paths_digest": "db089023e814fb5ecd3cb6ad4fb45a04fc14761ce60a1248f53a5d9de71517c3",
+  "release_paths_digest": "ed68cdcd7b4c158b7aa183cf836e5e4845c731fa96d12ff59d72d5e595857ad8",
   "release_workflows": [
     ".github/workflows/deploy-pages.yml",
     ".github/workflows/validate.yml"
@@ -66,9 +66,9 @@
   },
   "review": {
     "status": "pending_independent_review",
-    "output_revision": "48073afb9d8ea2970c2d90cbcef17205016e1f3f",
+    "output_revision": "37667eaae68b3f15c489adb818679117293fd68b",
     "reviewer": null,
-    "recorded_at": "2026-12-22T07:06:00-08:00",
-    "note": "Independent cross-family ACCEPT receipt is pending; automated schema and freshness checks do not constitute an independent ACCEPT."
+    "recorded_at": "2026-12-22T15:15:46.961Z",
+    "note": "Independent review is pending."
   }
 }

@@ -1,5 +1,6 @@
+import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -96,4 +97,36 @@ test("rejects ACCEPT status without reviewer", () => {
   };
   const errors = validateTasteReceipt(bad);
   assert.ok(errors.some((e) => e.includes("review.reviewer")));
+});
+
+test("refresh binds committed inputs to HEAD and clears previous review", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "rf-refresh-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const run = (command, ...args) => execFileSync(command, args, { cwd: dir, encoding: "utf8" }).trim();
+  run("git", "init", "-q");
+  mkdirSync(join(dir, "docs/taste-receipts"), { recursive: true });
+  const receiptPath = join(dir, "docs/taste-receipts/repo-foundry-public-site.json");
+  writeFileSync(receiptPath, JSON.stringify({
+    ...committedReceipt,
+    release_paths: ["site-config.json"],
+    review: { ...committedReceipt.review, status: "REJECT", reviewer: "Fixture reviewer" }
+  }));
+  writeFileSync(join(dir, "DESIGN.md"), "updated design\n");
+  writeFileSync(join(dir, "site-config.json"), "{}\n");
+  run("git", "add", "DESIGN.md", "site-config.json");
+  run("git", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.com",
+    "-c", "commit.gpgsign=false", "commit", "-qm", "Update release inputs");
+
+  run(process.execPath, join(repoRootPath, "scripts/refresh-taste-receipt.mjs"));
+
+  const receipt = JSON.parse(readFileSync(receiptPath, "utf8"));
+  const head = run("git", "rev-parse", "HEAD");
+  assert.equal(receipt.output_revision, head);
+  assert.equal(receipt.taste_dna_revision, run("git", "rev-parse", "HEAD:DESIGN.md"));
+  assert.equal(receipt.review.output_revision, head);
+  assert.equal(receipt.review.status, "pending_independent_review");
+  assert.equal(receipt.review.reviewer, null);
+  assert.deepEqual(checkReceiptFreshness(receipt, {
+    repoRoot: dir, shippedRevision: head, strictRevision: true
+  }).errors, []);
 });
