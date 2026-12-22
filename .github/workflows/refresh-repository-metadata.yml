@@ -73,7 +73,8 @@ jobs:
         if: steps.metadata_commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash scripts/publish-via-gate.sh "chore: refresh repository metadata" refresh-repository-metadata
+        run: |
+          bash scripts/publish-via-gate.sh "chore: refresh repository metadata" refresh-repository-metadata
 
       - name: Dispatch the single Pages workflow
         if: steps.metadata_commit.outputs.changed == 'true'
