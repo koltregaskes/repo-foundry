@@ -28,7 +28,7 @@ test("metadata refresh validates the public boundary before pushing", () => {
   const boundaryValidation = workflow.indexOf(
     "npm test && npm run build:public-boundary && npm run verify:public-boundary",
   );
-  const pushStep = workflow.indexOf("- name: Push refreshed repository metadata");
+  const pushStep = workflow.indexOf("- name: Publish refreshed repository metadata through the release gate");
 
   assert.notEqual(prepareStep, -1);
   assert.notEqual(boundaryValidation, -1);
@@ -63,7 +63,7 @@ test("unchanged metadata never pushes the checked-out dispatch branch", () => {
   assert.match(workflow, /echo "changed=true" >> "\$GITHUB_OUTPUT"/);
   assert.match(
     workflow,
-    /- name: Push refreshed repository metadata\s+if: steps\.metadata_commit\.outputs\.changed == 'true'/,
+    /- name: Publish refreshed repository metadata through the release gate\s+if: steps\.metadata_commit\.outputs\.changed == 'true'/,
   );
 });
 
