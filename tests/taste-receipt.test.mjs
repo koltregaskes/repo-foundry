@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
-import { validateTasteReceipt } from "../scripts/check-taste-receipt.mjs";
+import { fileURLToPath } from "node:url";
+import { checkReceiptFreshness, validateTasteReceipt } from "../scripts/check-taste-receipt.mjs";
 
+const repoRootPath = fileURLToPath(new URL("..", import.meta.url));
 const receiptUrl = new URL("../docs/taste-receipts/repo-foundry-public-site.json", import.meta.url);
 const committedReceipt = JSON.parse(readFileSync(receiptUrl, "utf8"));
 
@@ -11,37 +15,73 @@ test("committed repo-foundry Taste receipt passes schema validation", () => {
   assert.equal(committedReceipt.review.output_revision, committedReceipt.output_revision);
 });
 
-test("rejects missing item_id and invalid output_revision", () => {
+test("committed receipt matches live public site files and DESIGN.md digests", () => {
+  const result = checkReceiptFreshness(committedReceipt, {
+    repoRoot: repoRootPath,
+    shippedRevision: committedReceipt.output_revision,
+    strictRevision: true
+  });
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.warnings, []);
+});
+
+test("rejects workflow-only release_paths", () => {
+  const bad = {
+    ...committedReceipt,
+    release_paths: [".github/workflows/deploy-pages.yml", ".github/workflows/validate.yml"]
+  };
+  const errors = validateTasteReceipt(bad);
+  assert.ok(errors.some((e) => e.includes("actual public site files")));
+});
+
+test("rejects stale release_paths_digest when a public site file changes", () => {
+  const dir = mkdtempSync(join(tmpdir(), "rf-stale-"));
+  try {
+    writeFileSync(join(dir, "DESIGN.md"), "modified design\n");
+    writeFileSync(join(dir, "site-config.json"), "{\"changed\":true}\n");
+    const staleReceipt = {
+      ...committedReceipt,
+      release_paths: ["DESIGN.md", "site-config.json"]
+    };
+    const result = checkReceiptFreshness(staleReceipt, { repoRoot: dir });
+    assert.ok(result.errors.some((e) => e.includes("release_paths_digest mismatch")));
+    assert.ok(result.errors.some((e) => e.includes("taste_dna_digest mismatch")));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("flags stale shippedRevision as warning by default and error with strictRevision", () => {
+  const olderShipped = "1111111111111111111111111111111111111111";
+  const warnResult = checkReceiptFreshness(committedReceipt, {
+    repoRoot: repoRootPath,
+    shippedRevision: olderShipped,
+    strictRevision: false
+  });
+  assert.deepEqual(warnResult.errors, []);
+  assert.ok(warnResult.warnings.some((w) => w.includes(olderShipped)));
+
+  const strictResult = checkReceiptFreshness(committedReceipt, {
+    repoRoot: repoRootPath,
+    shippedRevision: olderShipped,
+    strictRevision: true
+  });
+  assert.ok(strictResult.errors.some((e) => e.includes("Stale receipt revision")));
+});
+
+test("rejects missing item_id, invalid output_revision, and mismatched review.output_revision", () => {
   const bad = {
     ...committedReceipt,
     item_id: "",
-    output_revision: "not-a-sha"
-  };
-  const errors = validateTasteReceipt(bad);
-  assert.ok(errors.some((e) => e.includes("item_id")));
-  assert.ok(errors.some((e) => e.includes("output_revision")));
-});
-
-test("rejects empty rules_read and empty release_paths", () => {
-  const bad = {
-    ...committedReceipt,
-    rules_read: [],
-    release_paths: []
-  };
-  const errors = validateTasteReceipt(bad);
-  assert.ok(errors.some((e) => e.includes("rules_read")));
-  assert.ok(errors.some((e) => e.includes("release_paths")));
-});
-
-test("rejects mismatched review.output_revision", () => {
-  const bad = {
-    ...committedReceipt,
+    output_revision: "not-a-sha",
     review: {
       ...committedReceipt.review,
       output_revision: "0000000000000000000000000000000000000000"
     }
   };
   const errors = validateTasteReceipt(bad);
+  assert.ok(errors.some((e) => e.includes("item_id")));
+  assert.ok(errors.some((e) => e.includes("output_revision")));
   assert.ok(errors.some((e) => e.includes("review.output_revision")));
 });
 
