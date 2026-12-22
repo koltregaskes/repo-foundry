@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "item_id": "website:repo-foundry:public-site",
+  "repo": "koltregaskes/repo-foundry",
+  "tracking_issue": "https://github.com/koltregaskes/rooms-os-hub/issues/2775",
+  "parent_issue": "https://github.com/koltregaskes/rooms-os-hub/issues/265",
+  "output_revision": "48073afb9d8ea2970c2d90cbcef17205016e1f3f",
+  "release_paths": [
+    ".github/workflows/deploy-pages.yml",
+    ".github/workflows/validate.yml"
+  ],
+  "taste_dna_source": "DESIGN.md",
+  "taste_dna_revision": "51b85271088fbf25660b70a04ace20dc46afcd79",
+  "rules_read": [
+    "Curated editorial direction for high-signal open-source repositories, not a SaaS dashboard or generic awesome list.",
+    "Two visitor-selectable skins (HUD default and Terminal operator mode) with five accent choices persisted in localStorage.",
+    "Canonical design tokens in src/assets/tokens.css; no component hard-codes accent colours and components consume var(--accent), var(--accent-soft), and var(--accent-glow).",
+    "Short purposeful motion: 180-400ms UI transitions, 38s scoreboard ticker, reduced-motion mode pauses or cuts non-essential movement, and no bounce, confetti, autoplay video, or aggressive parallax.",
+    "Agent readiness outputs in dist/public/: Organization and WebSite JSON-LD on home, SoftwareSourceCode on repo dossiers, Dataset on visualisations, CollectionPage and ItemList on browse surfaces, AboutPage and ContactPage on their routes, plus sitemap.xml, robots.txt, and llms.txt."
+  ],
+  "review": {
+    "status": "pending_independent_review",
+    "output_revision": "48073afb9d8ea2970c2d90cbcef17205016e1f3f",
+    "reviewer": null,
+    "recorded_at": "2026-12-22T07:06:00-08:00",
+    "note": "Independent cross-family ACCEPT receipt is pending; automated schema checks do not constitute an independent ACCEPT."
+  }
+}
