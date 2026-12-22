@@ -1,8 +1,8 @@
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { checkReceiptFreshness, validateTasteReceipt } from "../scripts/check-taste-receipt.mjs";
@@ -129,4 +129,34 @@ test("refresh binds committed inputs to HEAD and clears previous review", (t) =>
   assert.deepEqual(checkReceiptFreshness(receipt, {
     repoRoot: dir, shippedRevision: head, strictRevision: true
   }).errors, []);
+});
+
+test("automated content updates keep the receipt fresh, but presentation changes fail", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "rf-presentation-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const automatedInputs = [
+    "content/public/generated/news-feed-latest.json",
+    "content/public/generated/site-data.json"
+  ];
+  for (const input of [...committedReceipt.release_paths, committedReceipt.taste_dna_source, ...automatedInputs]) {
+    const target = join(dir, input);
+    mkdirSync(dirname(target), { recursive: true });
+    copyFileSync(join(repoRootPath, input), target);
+  }
+  for (const input of automatedInputs) {
+    const file = join(dir, input);
+    const data = JSON.parse(readFileSync(file, "utf8"));
+    const timestampKey = input.endsWith("news-feed-latest.json") ? "generated" : "generatedAt";
+    data[timestampKey] = "2026-12-23T12:00:00.000Z";
+    writeFileSync(file, JSON.stringify(data));
+  }
+  assert.deepEqual(checkReceiptFreshness(committedReceipt, { repoRoot: dir }).errors, []);
+
+  for (const input of ["src/templates/public.mjs", "src/assets/tokens.css"]) {
+    const file = join(dir, input);
+    const original = readFileSync(file);
+    writeFileSync(file, Buffer.concat([original, Buffer.from("\n/* presentation edit */\n")]));
+    assert.match(checkReceiptFreshness(committedReceipt, { repoRoot: dir }).errors.join("\n"), /release_paths_digest mismatch/);
+    writeFileSync(file, original);
+  }
 });

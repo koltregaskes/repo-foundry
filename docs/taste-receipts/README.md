@@ -34,7 +34,9 @@ follow-up commit. The command records the input commit and the Taste DNA blob,
 recomputes both digests and clears prior independent review. A later checkout can
 have a different SHA while carrying identical release inputs.
 
-The manifest covers tracked inputs in the Pages build, including the current
-repository data, routed news and bundled fonts. Update `release_paths` when the
-build gains or loses an input. Local workspace data used by the compiler fallback
-is outside the Pages build.
+The manifest covers the code, copy and assets that determine how the Pages site
+looks and reads. Update `release_paths` when those inputs change. Generated
+repository metadata and routed news are checked by the public input checks and
+can publish independently of the Taste receipt. The receipt identifies the
+reviewed presentation revision through its digest. Automated data can change
+the published content between presentation revisions.
