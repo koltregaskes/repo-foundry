@@ -633,7 +633,7 @@ export function buildRepoDetailPage(siteData, repo, baseHref = "../../") {
       <p>${escapeHtml(repositoryClaims(repo).status)}</p>
       <p>${escapeHtml(repositoryClaims(repo).editorial)}</p>
       <p>${escapeHtml(repo.summary)}</p>
-      <p>${escapeHtml(repositoryClaims(repo).licence)} ${repo.licenseUrl ? `<a href="${escapeAttribute(repo.licenseUrl)}">Reported licence reference</a>` : ""}</p>
+      <p>${escapeHtml(repositoryClaims(repo).licence)}</p>
       <p>Upstream description snapshot: ${escapeHtml(repo.upstreamDescription ?? "unverified")}</p>
       <div class="tag-row">${tagsMarkup(repo.tags)}</div>
       <div class="action-row">

@@ -83,10 +83,10 @@ export async function refreshPublicRepoMetadata(siteData, fetchMetadata, options
       pushedAt: typeof metadata.pushed_at === "string" && Number.isFinite(Date.parse(metadata.pushed_at)) ? metadata.pushed_at : null,
       upstreamDescription: typeof metadata.description === "string" ? metadata.description : null,
       licenseSpdx: typeof metadata.license?.spdx_id === "string" && metadata.license.spdx_id !== "NOASSERTION" ? metadata.license.spdx_id : null,
-      licenseUrl: typeof metadata.license?.url === "string" && /^https:\/\/api\.github\.com\/licenses\/[a-z0-9.-]+$/i.test(metadata.license.url) ? metadata.license.url : null,
       sourcePlatform: "GitHub",
       refreshedAt: generatedAt,
     };
+    delete updated.licenseUrl;
     updated.imageUrl = repoPreviewImage({
       ...updated,
       url: updated.repoUrl,

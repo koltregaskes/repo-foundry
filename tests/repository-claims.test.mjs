@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { repositoryClaims } from '../src/assets/repo-claims.mjs';
+import { discoveryData } from '../src/lib/discovery.mjs';
 import { refreshPublicRepoMetadata } from '../src/lib/public-repo-refresh.mjs';
 import { buildRepoDetailPage, buildRepoDirectoryPage, buildPublicHome } from '../src/templates/public.mjs';
 const now = new Date('2026-11-16T12:00:00Z');
@@ -15,18 +16,38 @@ test('archived is always historical, including stale and missing check dates', (
   assert.match(repositoryClaims({archived:false,metadataCheckedAt:'2026-11-16',pushedAt:'2025-01-01'},now).status,/Inactive snapshot/);
 });
 test('refresh records only allowlisted upstream evidence and never reviews editorial text', async () => {
- const repo={name:'a/b',slug:'a-b',repoUrl:'https://github.com/a/b',summary:'Old editorial',editorialReviewedAt:'2026-01-01'};
+ const repo={name:'a/b',slug:'a-b',repoUrl:'https://github.com/a/b',summary:'Old editorial',licenseUrl:'https://api.github.com/licenses/mit',editorialReviewedAt:'2026-01-01'};
  const {siteData}=await refreshPublicRepoMetadata({repos:[repo]},async()=>({full_name:'a/b',html_url:repo.repoUrl,stargazers_count:7,archived:true,pushed_at:'2026-01-02T00:00:00Z',description:'Raw <text>',license:{spdx_id:'MIT',url:'https://api.github.com/licenses/mit'},secretExtra:'never'}),{now});
- const next=siteData.repos[0]; assert.equal(next.archived,true);assert.equal(next.metadataCheckedAt,now.toISOString());assert.equal(next.editorialReviewedAt,repo.editorialReviewedAt);assert.equal(next.summary,repo.summary);assert.equal(next.upstreamDescription,'Raw <text>');assert.equal(next.licenseSpdx,'MIT');assert.equal(next.secretExtra,undefined);
+ const next=siteData.repos[0]; assert.equal(next.archived,true);assert.equal(next.metadataCheckedAt,now.toISOString());assert.equal(next.editorialReviewedAt,repo.editorialReviewedAt);assert.equal(next.summary,repo.summary);assert.equal(next.upstreamDescription,'Raw <text>');assert.equal(next.licenseSpdx,'MIT');assert.equal(next.secretExtra,undefined);assert.equal(next.licenseUrl,undefined);
 });
 test('static dossier, cards, home and browser cards keep archive and check qualifiers',()=>{
  const data=JSON.parse(fs.readFileSync('content/public/generated/site-data.json','utf8'));
- const repo=data.repos.find(x=>x.name==='daytonaio/daytona'); assert.equal(repo.archived,true);
- assert.match(buildRepoDetailPage(data,repo),/Archived repository/);assert.match(buildRepoDetailPage(data,repo),/Reported licence: unverified/);
- assert.match(buildRepoDirectoryPage({...data,repos:[repo]}),/Metadata checked: unverified/);
- assert.match(buildPublicHome({...data,repos:[repo],featured:[repo]}),/Archived repository/);
- const source=fs.readFileSync('src/assets/public-app.js','utf8').replace(/^import .*;\n/, '');
- const context=vm.createContext({repositoryClaims,document:{getElementById:()=>null,baseURI:'https://example.com/'},URL});vm.runInContext(source,context);
- context.repo=repo; assert.match(vm.runInContext('repoCard(repo)',context),/Archived repository/);
- assert.match(vm.runInContext('repoCard(repo)',context),/Identity and stars checked:/);
+ const baseline = data.repos.find(repo => repo.name === 'daytonaio/daytona');
+ const source = fs.readFileSync('src/assets/public-app.js', 'utf8').replace(/^import .*;\n/, '');
+ const context = vm.createContext({repositoryClaims, document:{getElementById:()=>null, baseURI:'https://example.com/'}, URL});
+ vm.runInContext(source, context);
+
+ for (const metadataCheckedAt of [null, new Date().toISOString()]) {
+   const repo = {
+     ...baseline,
+     archived: true,
+     metadataCheckedAt,
+     licenseSpdx: metadataCheckedAt ? 'MIT' : null,
+     licenseUrl: 'https://api.github.com/licenses/mit',
+   };
+   const dossier = buildRepoDetailPage(data, repo);
+   assert.match(dossier, /Archived repository/);
+   assert.ok(dossier.includes('Reported licence: '+(repo.licenseSpdx || 'unverified')));
+   assert.doesNotMatch(dossier, /api\.github\.com/);
+   assert.match(buildPublicHome({...data, repos:[repo], featured:[repo]}), /Archived repository/);
+   const publicData = discoveryData({...data, repos:[repo]});
+   assert.equal(publicData.repos[0].licenseUrl, undefined);
+   const expectedCheck = 'Metadata checked: '+(metadataCheckedAt?.slice(0, 10) ?? 'unverified');
+   assert.ok(buildRepoDirectoryPage(publicData, true).includes(expectedCheck));
+   context.repo = repo;
+   const card = vm.runInContext('repoCard(repo)', context);
+   assert.match(card, /Archived repository/);
+   assert.match(card, /Identity and stars checked:/);
+   assert.ok(card.includes(expectedCheck));
+ }
 });
