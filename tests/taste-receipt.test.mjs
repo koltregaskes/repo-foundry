@@ -57,4 +57,3 @@ test("rejects ACCEPT status without reviewer", () => {
   const errors = validateTasteReceipt(bad);
   assert.ok(errors.some((e) => e.includes("review.reviewer")));
 });
-EOF
