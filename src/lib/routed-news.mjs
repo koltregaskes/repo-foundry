@@ -92,6 +92,22 @@ function projectName(article) {
   return namedSource || source || sourcePlatformFromUrl(article.url);
 }
 
+function storedArticleTags(article) {
+  return Array.isArray(article?.tags)
+    ? article.tags.filter((tag) => typeof tag === "string" && tag)
+    : [];
+}
+
+// Refresh classifies the full fetched summary, then stores a 700-character slice.
+// Compile must keep that earlier acceptance when the stored text no longer
+// contains the open-source or update words that classified the full summary.
+function publicNewsTags(article) {
+  const classified = classifyArticle(article).tags;
+  if (classified.includes("open_source")) return classified;
+  const stored = storedArticleTags(article);
+  return stored.includes("open_source") ? stored : [];
+}
+
 export function assertRoutedNewsFeed(
   feed,
   {
@@ -181,11 +197,11 @@ export function assertRoutedNewsFeed(
 export function compileRoutedNewsFeed(feed, options = {}) {
   const provenance = assertRoutedNewsFeed(feed, options);
   const news = feed.articles
-    .filter(article => classifyArticle(article).tags.includes("open_source"))
+    .filter(article => publicNewsTags(article).includes("open_source"))
     .map((article) => {
       const publishedAt = parseDate(article.date, "article date").toISOString();
       const parsedUrl = new URL(article.url);
-      const tags = [...new Set([...classifyArticle(article).tags])]
+      const tags = [...new Set(publicNewsTags(article))]
         .map((tag) => cleanPublicText(tag))
         .filter(Boolean);
       const summary = truncate(cleanPublicText(article.summary || article.title));
