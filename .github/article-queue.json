@@ -1,0 +1,12 @@
+{
+  "site": "repo-foundry",
+  "name": "Repo Foundry",
+  "url": "https://koltregaskes.github.io/repo-foundry/",
+  "queue": "content/queue",
+  "format": "static",
+  "landing": "news/index.html",
+  "topic_source": "content/public/generated/news-feed-latest.json",
+  "cadence": "daily",
+  "auto_publish": false,
+  "pangram_max_ai_probability": null
+}
