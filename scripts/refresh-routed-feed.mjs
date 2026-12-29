@@ -7,7 +7,8 @@
  * those sources return. This script does not invent items. A source that
  * cannot be fetched is reported; a majority must succeed before the feed changes.
  * A successful fetch writes the feed even when nothing matches: a fresh
- * generated timestamp and an empty article list.
+ * generated timestamp and an empty article list. A source that returns
+ * zero dated entries is a failed fetch, except on a scheduled RSS skip day.
  */
 import fs from 'node:fs'
 import { tagEntries } from '../src/lib/article-relevance.mjs'
@@ -16,6 +17,10 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const SITE_SLUG = 'repo-foundry'
+const SOURCE_OVERRIDES = JSON.parse(fs.readFileSync(
+  path.join(path.dirname(fileURLToPath(import.meta.url)), 'repo-foundry-source-overrides.json'),
+  'utf8',
+))
 const OUTPUT_PATH = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'content', 'public', 'generated', 'news-feed-latest.json')
 const USER_AGENTS = [
   'Mozilla/5.0 (compatible; KolRoutedFeed/1.0; +https://github.com/koltregaskes)',
@@ -128,6 +133,29 @@ function parseRss(xml, source) {
   return capEntries(entries, source.maxItems)
 }
 
+function currentEmptyRss(xml, source, now) {
+  if (!source.rssSkipDayTimeZone || /<(?:item|entry)\b/i.test(xml)) return null
+  const rss = /^\s*(?:<\?xml[^?]*\?>\s*)?<rss\b[^>]*>\s*(<channel\b[\s\S]*<\/channel>)\s*<\/rss>\s*$/i.exec(xml)
+  if (!rss) return null
+  const channel = rss[1]
+  const publication = parseTimestamp(readTag(channel, 'pubDate'))
+  if (!publication) return null
+  const localDate = new Intl.DateTimeFormat('en-US', {
+    timeZone: source.rssSkipDayTimeZone,
+    weekday: 'long',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+  })
+  if (localDate.format(new Date(publication)) !== localDate.format(now)) return null
+  const weekday = localDate.formatToParts(now).find((part) => part.type === 'weekday').value
+  const skipDays = readTag(channel, 'skipDays')
+  return {
+    scheduledSkip: [...skipDays.matchAll(/<day>\s*([a-z]+)\s*<\/day>/gi)]
+      .some((day) => day[1].toLowerCase() === weekday.toLowerCase()),
+  }
+}
+
 function tagBoundary(lower, start, tagName) {
   const next = lower[start + 1 + tagName.length]
   return next === undefined || /[\s>/]/.test(next)
@@ -183,13 +211,13 @@ function isCardClass(value) {
   ))
 }
 
-function enclosingClassCard(html, index) {
+function enclosingClassCard(html, index, matchesClass = isCardClass) {
   const lower = html.toLowerCase()
   const pattern = /<([a-z0-9]+)\b[^>]*\bclass\s*=\s*["']([^"']*)["'][^>]*>/gi
   let best = ''
   for (const match of html.matchAll(pattern)) {
     const start = match.index ?? -1
-    if (start === -1 || start >= index || !isCardClass(match[2])) continue
+    if (start === -1 || start >= index || !matchesClass(match[2])) continue
     const end = elementEnd(lower, start, match[1].toLowerCase())
     if (end === -1 || end < index) continue
     const slice = html.slice(start, end)
@@ -329,7 +357,10 @@ function parseHtml(html, source) {
     const title = cleanText(anchor[2])
     const current = found.get(href)
     if (current && title.length <= current.title.length) continue
-    const date = dateInCard(html, anchor.index) || dateNearSlug(html, href)
+    const date = source.htmlDateClasses
+      ? dateInConfiguredCard(html, anchor.index, source)
+      : dateInCard(html, anchor.index) || dateNearSlug(html, href)
+    if (source.htmlDateClasses && !date) continue
     found.set(href, {
       title: title.length >= (current?.title.length || 0) ? title : current.title,
       url: href,
@@ -339,6 +370,20 @@ function parseHtml(html, source) {
   }
   const entries = [...found.values()].filter((entry) => entry.title && entry.title.length >= 8)
   return capEntries(entries, source.maxItems)
+}
+
+function dateInConfiguredCard(html, index, source) {
+  const card = enclosingClassCard(html, index, (classes) =>
+    classes.split(/\s+/).some((name) => source.htmlCardClasses.includes(name)),
+  )
+  const fields = card.matchAll(/<div\b[^>]*\bclass=["']([^"']+)["'][^>]*>([^<>]*)<\/div>/gi)
+  for (const [, classes, value] of fields) {
+    if (classes.split(/\s+/).some((name) => source.htmlDateClasses.includes(name))) {
+      const date = parseTimestamp(cleanText(value))
+      if (date) return date
+    }
+  }
+  return ''
 }
 
 function parseHuggingNews(body, source) {
@@ -446,13 +491,29 @@ async function fetchText(url, fetchImpl, retries) {
   throw new Error(lastError)
 }
 
-async function fetchSource(source, fetchImpl, retries) {
+async function fetchSource(source, fetchImpl, retries, now) {
   if (!source?.url) throw new Error('source URL is missing')
   const body = await fetchText(source.url, fetchImpl, retries)
-  if (source.adapter === 'rss') return parseRss(body, source)
-  if (source.adapter === 'html') return parseHtml(body, source)
-  if (source.adapter === 'huggingnews') return parseHuggingNews(body, source)
-  throw new Error(`unsupported adapter ${source.adapter || 'missing'}`)
+  let entries
+  if (source.adapter === 'rss') {
+    entries = parseRss(body, source)
+    if (!entries.length) {
+      const empty = currentEmptyRss(body, source, now)
+      if (empty?.scheduledSkip) return entries
+      if (empty && source.emptyRssFallbackUrl) {
+        const fallback = await fetchText(source.emptyRssFallbackUrl, fetchImpl, retries)
+        entries = parseRss(fallback, source)
+      }
+    }
+  } else if (source.adapter === 'html') {
+    entries = parseHtml(body, source)
+  } else if (source.adapter === 'huggingnews') {
+    entries = parseHuggingNews(body, source)
+  } else {
+    throw new Error(`unsupported adapter ${source.adapter || 'missing'}`)
+  }
+  if (!entries.length) throw new Error('zero dated entries returned')
+  return entries
 }
 
 function buildFeedDocument(siteFilter, articles, now, acquisition) {
@@ -500,12 +561,27 @@ async function refreshRoutedFeed({
   const outcomes = []
   const failures = []
   const tagged = []
-  for (const source of sources) {
+  let nextArxivRequest = 0
+  const fetchSourceText = fetchImpl !== globalThis.fetch ? fetchImpl : async (url, options) => {
+    const hostname = new URL(url).hostname
+    if (hostname === 'arxiv.org' || hostname.endsWith('.arxiv.org')) {
+      const delay = nextArxivRequest - Date.now()
+      if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay))
+      nextArxivRequest = Date.now() + 3000
+    }
+    return fetchImpl(url, options)
+  }
+  for (const configuredSource of sources) {
+    const source = siteSlug === SITE_SLUG
+      ? { ...configuredSource, ...SOURCE_OVERRIDES[configuredSource.id] }
+      : configuredSource
     try {
-      const entries = await fetchSource(source, fetchImpl, retries)
+      const entries = await fetchSource(source, fetchSourceText, retries, now)
       tagged.push(...tagEntries(entries, source))
       outcomes.push({id:source.id,name:source.name||source.id,required:source.required===true,outcome:'success',attemptedAt,lastSuccessAt:attemptedAt})
-      console.log(`${source.id}: fetched ${entries.length} dated entries`)
+      console.log(entries.length
+        ? `${source.id}: fetched ${entries.length} dated entries`
+        : `${source.id}: no entries scheduled today (RSS skipDays)`)
     } catch (error) {
       const message = `${source.id} (${source.name || source.id}) could not be fetched: ${error.message}`
       failures.push(message)
@@ -519,14 +595,15 @@ async function refreshRoutedFeed({
     fs.writeFileSync(statusPath, JSON.stringify({attemptedAt,coverage},null,2)+'\n','utf8')
   }
   console.log(coverageMessage(coverage))
-  if(coverage.status === 'failed') return {wrote:false,failures,coverage,feed:null}
+  console.log(`Pre-filter dated entries: ${tagged.length}`)
+  if(coverage.status === 'failed') return {wrote:false,failures,coverage,feed:null,preFilterCount:tagged.length}
   const articles = applySiteFilter(tagged, siteFilter, now)
   const feed = buildFeedDocument(siteFilter, articles, now, coverage)
   if (write) {
     fs.mkdirSync(path.dirname(outputPath), { recursive: true })
     fs.writeFileSync(outputPath, `${JSON.stringify(feed, null, 2)}\n`, 'utf8')
   }
-  return { wrote: write, failures, coverage, feed }
+  return { wrote: write, failures, coverage, feed, preFilterCount: tagged.length }
 }
 
 function parseArgs(argv) {

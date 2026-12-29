@@ -26,7 +26,7 @@ test('real repository release retains source/date; score is independent of accep
 });
 function sources(){return ['a','b','c'].map(id=>({id,name:id,adapter:'rss',url:'https://example.com/'+id,tags:['open_source']}));}
 function setup(){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rf-coverage-'));fs.mkdirSync(path.join(dir,'config'));fs.writeFileSync(path.join(dir,'site-filters.json'),JSON.stringify({sites:{'repo-foundry':filter}}));fs.writeFileSync(path.join(dir,'config/sources.json'),JSON.stringify({sources:sources()}));return {pipelineDir:dir,outputPath:path.join(dir,'feed.json'),now,retries:1};}
-function fetcher(failed=[]){return async url=>({ok:!failed.includes(url.at(-1)),status:failed.includes(url.at(-1))?404:200,text:async()=>'<rss><channel></channel></rss>'});}
+function fetcher(failed=[]){return async url=>({ok:!failed.includes(url.at(-1)),status:failed.includes(url.at(-1))?404:200,text:async()=>'<rss><channel><item><title>Unmatched research note</title><link>https://example.com/'+url.at(-1)+'</link><pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate></item></channel></rss>'});}
 test('one item works through acquisition, compilation and rendering before a multi-source run',async()=>{
  const args=setup();fs.writeFileSync(path.join(args.pipelineDir,'config/sources.json'),JSON.stringify({sources:[sources()[0]]}));
  const rss=`<rss><channel><item><title>Open-source library release</title><link>https://github.com/owner/tool/releases/tag/v1</link><pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate><description>Actual source summary</description></item></channel></rss>`;
