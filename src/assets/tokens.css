@@ -7,27 +7,29 @@
 
   --ink: #f3eee6;
   --ink-2: rgba(243, 238, 230, 0.7);
-  --ink-3: rgba(243, 238, 230, 0.5);
+  --ink-3: rgba(243, 238, 230, 0.65);
+  /* Decorative only: grid lines, borders and meter tracks. Never use for text. */
   --ink-4: rgba(243, 238, 230, 0.25);
   --line: rgba(243, 238, 230, 0.4);
   --line-strong: rgba(243, 238, 230, 0.55);
 
   --status-live: #28d172;
   --status-build: #ffae3c;
-  --status-soon: rgba(243, 238, 230, 0.5);
-  --status-down: rgba(243, 238, 230, 0.25);
+  --status-soon: rgba(243, 238, 230, 0.65);
+  --status-down: rgba(243, 238, 230, 0.55);
 
-  --swatch-magenta: #ff2d6e;
-  --swatch-blue: #3d8bff;
-  --swatch-green: #28d172;
-  --swatch-amber: #ffae3c;
-  --swatch-violet: #9b7cff;
+  /* Single accent: Iris violet. */
+  --accent: #9b7cff;
+  --accent-2: #b59cff;
+  --accent-soft: rgba(155, 124, 255, 0.14);
+  --accent-glow: rgba(155, 124, 255, 0.4);
+  --accent-ink: #0e0c10;
 
   --font-display-hud: "Big Shoulders Display", "Boldonse", "Anton", system-ui, sans-serif;
   --font-body-hud: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
 
-  --fs-xs: 0.625rem;
+  --fs-xs: 0.75rem;
   --fs-sm: 0.75rem;
   --fs-base: 0.875rem;
   --fs-md: 1rem;
@@ -87,46 +89,6 @@
   --ease-in: cubic-bezier(0.4, 0, 0.6, 0);
   --ease-both: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-flat: linear;
-}
-
-:root[data-accent="magenta"] {
-  --accent: #ff2d6e;
-  --accent-2: #ff5e8c;
-  --accent-soft: rgba(255, 45, 110, 0.12);
-  --accent-glow: rgba(255, 45, 110, 0.35);
-  --accent-ink: #0e0c10;
-}
-
-:root[data-accent="blue"] {
-  --accent: #3d8bff;
-  --accent-2: #6aa6ff;
-  --accent-soft: rgba(61, 139, 255, 0.12);
-  --accent-glow: rgba(61, 139, 255, 0.35);
-  --accent-ink: #0e0c10;
-}
-
-:root[data-accent="green"] {
-  --accent: #28d172;
-  --accent-2: #56dd91;
-  --accent-soft: rgba(40, 209, 114, 0.12);
-  --accent-glow: rgba(40, 209, 114, 0.35);
-  --accent-ink: #0e0c10;
-}
-
-:root[data-accent="amber"] {
-  --accent: #ffae3c;
-  --accent-2: #ffc36a;
-  --accent-soft: rgba(255, 174, 60, 0.14);
-  --accent-glow: rgba(255, 174, 60, 0.4);
-  --accent-ink: #0e0c10;
-}
-
-:root[data-accent="violet"] {
-  --accent: #9b7cff;
-  --accent-2: #b59cff;
-  --accent-soft: rgba(155, 124, 255, 0.14);
-  --accent-glow: rgba(155, 124, 255, 0.4);
-  --accent-ink: #0e0c10;
 }
 
 :root[data-skin="hud"] {

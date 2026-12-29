@@ -39,26 +39,10 @@ function navMarkup(items, currentKey) {
 }
 
 function controlMarkup() {
-  const accents = [
-    ["magenta", "Hot magenta"],
-    ["blue", "Electric blue"],
-    ["green", "Phosphor green"],
-    ["amber", "Amber"],
-    ["violet", "Iris violet"],
-  ];
-
   return `<div class="foundry-controls" aria-label="Display controls">
     <div class="skin-toggle" role="group" aria-label="Choose site skin">
       <button type="button" data-skin-set="hud" aria-pressed="true">HUD</button>
       <button type="button" data-skin-set="term" aria-pressed="false">Terminal</button>
-    </div>
-    <div class="accent-picker" role="group" aria-label="Choose accent colour">
-      ${accents
-        .map(
-          ([key, label], index) =>
-            `<button type="button" class="accent-picker__dot accent-picker__dot--${escapeAttribute(key)}" data-accent-set="${escapeAttribute(key)}" aria-label="${escapeAttribute(label)} accent" aria-pressed="${index === 0 ? "true" : "false"}"></button>`,
-        )
-        .join("")}
     </div>
   </div>`;
 }
@@ -115,7 +99,7 @@ export function buildDocument({
   const schemaBlocks = buildJsonLd([...jsonLd, breadcrumbsJsonLd(breadcrumbs)]);
 
   return `<!DOCTYPE html>
-<html lang="en-GB" data-skin="hud" data-accent="magenta">
+<html lang="en-GB" data-skin="hud" data-accent="violet">
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -225,7 +209,6 @@ export function buildDocument({
         <h2 id="shortcut-title">Move fast without losing the thread.</h2>
         <dl>
           <div><dt>T</dt><dd>Toggle HUD and Terminal skins.</dd></div>
-          <div><dt>1-5</dt><dd>Switch accent colour.</dd></div>
           <div><dt>J/K</dt><dd>Move through focusable cards and links.</dd></div>
           <div><dt>?</dt><dd>Open or close this help panel.</dd></div>
         </dl>

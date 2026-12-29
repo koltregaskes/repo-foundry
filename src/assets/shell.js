@@ -1,8 +1,6 @@
 (function () {
   var skins = ["hud", "term"];
-  var accents = ["magenta", "blue", "green", "amber", "violet"];
   var skinKey = "foundry.skin";
-  var accentKey = "foundry.accent";
   var root = document.documentElement;
 
   function isTyping(target) {
@@ -28,14 +26,6 @@
     });
   }
 
-  function applyAccent(accent) {
-    var next = accents.includes(accent) ? accent : "magenta";
-    root.dataset.accent = next;
-    document.querySelectorAll("[data-accent-set]").forEach(function (button) {
-      button.setAttribute("aria-pressed", button.dataset.accentSet === next ? "true" : "false");
-    });
-  }
-
   function persist(key, value) {
     try {
       window.localStorage.setItem(key, value);
@@ -43,7 +33,11 @@
   }
 
   applySkin(storedValue(skinKey, skins, "hud"));
-  applyAccent(storedValue(accentKey, accents, "magenta"));
+  // Single accent: Iris violet. A returning visitor with an old saved choice still gets violet.
+  root.dataset.accent = "violet";
+  try {
+    window.localStorage.removeItem("foundry.accent");
+  } catch (error) {}
 
   document.addEventListener("click", function (event) {
     var skipLink = event.target.closest(".skip-link");
@@ -60,13 +54,6 @@
     if (skinButton) {
       applySkin(skinButton.dataset.skinSet);
       persist(skinKey, root.dataset.skin);
-      return;
-    }
-
-    var accentButton = event.target.closest("[data-accent-set]");
-    if (accentButton) {
-      applyAccent(accentButton.dataset.accentSet);
-      persist(accentKey, root.dataset.accent);
       return;
     }
 
@@ -111,14 +98,6 @@
       var nextSkin = root.dataset.skin === "hud" ? "term" : "hud";
       applySkin(nextSkin);
       persist(skinKey, nextSkin);
-      return;
-    }
-
-    var accentIndex = "12345".indexOf(event.key);
-    if (accentIndex >= 0) {
-      var nextAccent = accents[accentIndex];
-      applyAccent(nextAccent);
-      persist(accentKey, nextAccent);
       return;
     }
 

@@ -15,7 +15,7 @@ Repo Foundry is a curated, editorial site for high-signal open-source repositori
 - HUD: the default esports/loadout surface.
 - Terminal: a dense operator-mode skin over the same content and data.
 
-The visitor can also choose one of five accents. Skin and accent choices persist in `localStorage`.
+There is one accent, Iris violet (`#9b7cff`). The visitor cannot change it; only the skin choice persists in `localStorage`.
 
 ## Tokens
 

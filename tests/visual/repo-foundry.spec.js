@@ -30,23 +30,34 @@ async function openClean(page, path, marker) {
   expect(consoleErrors, `${path} should have no console errors`).toEqual([]);
 }
 
-test("v2 homepage exposes HUD, Terminal, accents, and estate footer", async ({ page }) => {
+test("v2 homepage exposes HUD, Terminal, one violet accent, and estate footer", async ({ page }) => {
   await openClean(page, "/", "Select your weapon.");
   await expect(page.locator(".agent-card")).toHaveCount(8);
   await expect(page.locator(".telemetry-bar .stat-card")).toHaveCount(4);
   await expect(page.locator(".footer-estate-panel")).toContainText("Elusion Works");
 
+  await expect(page.locator("html")).toHaveAttribute("data-accent", "violet");
+  await expect(page.locator(".accent-picker")).toHaveCount(0);
+  await expect(page.locator("[data-accent-set]")).toHaveCount(0);
+
   await page.click('[data-skin-set="term"]');
   await expect(page.locator("html")).toHaveAttribute("data-skin", "term");
   await expect(page.locator(".term-prompt")).toContainText("kol@foundry:home");
 
-  await page.click('[data-accent-set="blue"]');
-  await expect(page.locator("html")).toHaveAttribute("data-accent", "blue");
-  await expect(page.locator('[data-accent-set="blue"]')).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("1");
+  await expect(page.locator("html")).toHaveAttribute("data-accent", "violet");
 
   await page.reload({ waitUntil: "networkidle" });
   await expect(page.locator("html")).toHaveAttribute("data-skin", "term");
-  await expect(page.locator("html")).toHaveAttribute("data-accent", "blue");
+  await expect(page.locator("html")).toHaveAttribute("data-accent", "violet");
+});
+
+test("returning visitor with a saved accent choice still gets violet", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("foundry.accent", "blue");
+  });
+  await openClean(page, "/", "Select your weapon.");
+  await expect(page.locator("html")).toHaveAttribute("data-accent", "violet");
 });
 
 test("repo library filters and pagination work", async ({ page }) => {
