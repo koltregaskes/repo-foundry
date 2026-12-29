@@ -4,7 +4,7 @@
   "repo": "koltregaskes/repo-foundry",
   "tracking_issue": "https://github.com/koltregaskes/rooms-os-hub/issues/2775",
   "parent_issue": "https://github.com/koltregaskes/rooms-os-hub/issues/265",
-  "output_revision": "b957323968125153333c009cf163017f961c436f",
+  "output_revision": "c4f5b196748db1b5b0aa90667c7818ee157dda1b",
   "release_paths": [
     "scripts/build-public.mjs",
     "site-config.json",
@@ -27,14 +27,14 @@
     "src/templates/layout.mjs",
     "src/templates/public.mjs"
   ],
-  "release_paths_digest": "873dd2e7505327aaecf45bcd89f47ac05a82bd22f028792b5600d34742561a4b",
+  "release_paths_digest": "495cf559975ca1eeb1c5af3eb2670424910b5bf446f4f036d93e610cb8538db4",
   "release_workflows": [
     ".github/workflows/deploy-pages.yml",
     ".github/workflows/validate.yml"
   ],
   "taste_dna_source": "DESIGN.md",
-  "taste_dna_revision": "51b85271088fbf25660b70a04ace20dc46afcd79",
-  "taste_dna_digest": "18e0779cbeac3f184766953d61ff9cec500c16849113642a75de7584331fe3aa",
+  "taste_dna_revision": "0df0420c73ab98f83b08d52649e0532aff044863",
+  "taste_dna_digest": "4b95e84e135211b76e8e2805059293ec9ba344cc1dfc69ea51b7d59e17e17270",
   "rules_read": [
     "Curated editorial direction for high-signal open-source repositories, not a SaaS dashboard or generic awesome list.",
     "Two visitor-selectable skins (HUD default and Terminal operator mode) with five accent choices persisted in localStorage.",
@@ -56,9 +56,9 @@
   },
   "review": {
     "status": "pending_independent_review",
-    "output_revision": "b957323968125153333c009cf163017f961c436f",
+    "output_revision": "c4f5b196748db1b5b0aa90667c7818ee157dda1b",
     "reviewer": null,
-    "recorded_at": "2026-12-22T22:05:44.774Z",
+    "recorded_at": "2026-12-29T09:44:51.304Z",
     "note": "Independent review is pending."
   }
 }
