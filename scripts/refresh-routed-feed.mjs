@@ -298,23 +298,29 @@ function sliceEnd(html, index, slice) {
   return end > index ? end : -1
 }
 
-function nextClassCardStart(html, from, until) {
+function configuredCardClass(source) {
+  if (!source?.htmlCardClasses?.length) return isCardClass
+  return (classes) => classes.split(/\s+/).some((name) => source.htmlCardClasses.includes(name))
+}
+
+function nextClassCardStart(html, from, until, matchesClass = isCardClass) {
   const pattern = /<([a-z0-9]+)\b[^>]*\bclass\s*=\s*["']([^"']*)["'][^>]*>/gi
   for (const match of html.matchAll(pattern)) {
     const start = match.index ?? -1
     if (start < from) continue
     if (start >= until) return -1
-    if (isCardClass(match[2])) return start
+    if (matchesClass(match[2])) return start
   }
   return -1
 }
 
-function summaryNearAnchor(html, index) {
+function summaryNearAnchor(html, index, source) {
+  const matchesClass = configuredCardClass(source)
   const limit = Math.min(html.length, index + 2500)
   const ends = ['article', 'li']
     .map((tagName) => sliceEnd(html, index, enclosingSlice(html, index, tagName)))
     .filter((end) => end > index)
-  const cardEnd = sliceEnd(html, index, enclosingClassCard(html, index))
+  const cardEnd = sliceEnd(html, index, enclosingClassCard(html, index, matchesClass))
   if (cardEnd > index) ends.push(cardEnd)
   let end = limit
   if (ends.length > 0) {
@@ -326,7 +332,7 @@ function summaryNearAnchor(html, index) {
       const next = nextTag(lower, tagName, index + 1)
       if (next !== -1 && next < limit) bounds.push(next)
     }
-    const nextCard = nextClassCardStart(html, index + 1, limit)
+    const nextCard = nextClassCardStart(html, index + 1, limit, matchesClass)
     if (nextCard !== -1) bounds.push(nextCard)
     end = Math.min(...bounds)
   }
@@ -365,7 +371,7 @@ function parseHtml(html, source) {
       title: title.length >= (current?.title.length || 0) ? title : current.title,
       url: href,
       date: date || current?.date || '',
-      summary: summaryNearAnchor(html, anchor.index),
+      summary: summaryNearAnchor(html, anchor.index, source),
     })
   }
   const entries = [...found.values()].filter((entry) => entry.title && entry.title.length >= 8)
@@ -373,9 +379,7 @@ function parseHtml(html, source) {
 }
 
 function dateInConfiguredCard(html, index, source) {
-  const card = enclosingClassCard(html, index, (classes) =>
-    classes.split(/\s+/).some((name) => source.htmlCardClasses.includes(name)),
-  )
+  const card = enclosingClassCard(html, index, configuredCardClass(source))
   const fields = card.matchAll(/<div\b[^>]*\bclass=["']([^"']+)["'][^>]*>([^<>]*)<\/div>/gi)
   for (const [, classes, value] of fields) {
     if (classes.split(/\s+/).some((name) => source.htmlDateClasses.includes(name))) {

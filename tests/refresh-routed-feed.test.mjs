@@ -143,6 +143,31 @@ test("html summaries stop at the enclosing card", () => {
   assert.equal(byUrl["https://example.com/second-item"], "Second item paragraph.");
 });
 
+test("configured Meta cards do not take the next card or section summary", () => {
+  const html = `<!DOCTYPE html><html><body>
+    <div class="_amda">
+      <a href="https://ai.meta.com/blog/first-story/">First Meta headline</a>
+      <div class="_amdj">Dec 4, 2026</div>
+    </div>
+    <div class="_amda">
+      <a href="https://ai.meta.com/blog/second-story/">Second Meta headline</a>
+      <div class="_amdj">Dec 3, 2026</div>
+      <p>Open-source library release from the next card.</p>
+    </div>
+    <p>Latest News</p>
+    </body></html>`;
+  const entries = parseHtml(html, {
+    url: "https://ai.meta.com/blog/",
+    articleLinkPattern: "^https://ai\\.meta\\.com/blog/[^/?#]+/$",
+    htmlCardClasses: ["_amda", "_amc_"],
+    htmlDateClasses: ["_amdj", "_amun"],
+    maxItems: 5,
+  });
+  const byUrl = Object.fromEntries(entries.map((entry) => [entry.url, entry.summary]));
+  assert.equal(byUrl["https://ai.meta.com/blog/first-story/"], "");
+  assert.equal(byUrl["https://ai.meta.com/blog/second-story/"], "Open-source library release from the next card.");
+});
+
 test("a source that cannot be fetched fails by name and does not write", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "routed-feed-"));
   const outputPath = path.join(dir, "news-feed-latest.json");
