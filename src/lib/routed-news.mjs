@@ -1,4 +1,4 @@
-import { classifyArticle } from "./article-relevance.mjs";
+import { classifyArticle, isExcludedArticleTitle } from "./article-relevance.mjs";
 import { validateCoverage } from "./source-coverage.mjs";
 import { slugify } from "./io.mjs";
 
@@ -92,18 +92,24 @@ function projectName(article) {
   return namedSource || source || sourcePlatformFromUrl(article.url);
 }
 
+const KNOWN_ARTICLE_TAGS = new Set(["open_source", "repo_update", "github_release", "crypto"]);
+const STORED_SUMMARY_LIMIT = 700;
+
 function storedArticleTags(article) {
   return Array.isArray(article?.tags)
-    ? article.tags.filter((tag) => typeof tag === "string" && tag)
+    ? article.tags.filter((tag) => typeof tag === "string" && KNOWN_ARTICLE_TAGS.has(tag))
     : [];
 }
 
 // Refresh classifies the full fetched summary, then stores a 700-character slice.
 // Compile must keep that earlier acceptance when the stored text no longer
 // contains the open-source or update words that classified the full summary.
+// Title exclusions still win, and stored tags are limited to the classifier set.
 function publicNewsTags(article) {
   const classified = classifyArticle(article).tags;
   if (classified.includes("open_source")) return classified;
+  if (isExcludedArticleTitle(article.title)) return [];
+  if (String(article.summary || "").length < STORED_SUMMARY_LIMIT) return [];
   const stored = storedArticleTags(article);
   return stored.includes("open_source") ? stored : [];
 }
@@ -197,11 +203,12 @@ export function assertRoutedNewsFeed(
 export function compileRoutedNewsFeed(feed, options = {}) {
   const provenance = assertRoutedNewsFeed(feed, options);
   const news = feed.articles
-    .filter(article => publicNewsTags(article).includes("open_source"))
-    .map((article) => {
+    .flatMap((article) => {
+      const acceptedTags = publicNewsTags(article);
+      if (!acceptedTags.includes("open_source")) return [];
       const publishedAt = parseDate(article.date, "article date").toISOString();
       const parsedUrl = new URL(article.url);
-      const tags = [...new Set(publicNewsTags(article))]
+      const tags = [...new Set(acceptedTags)]
         .map((tag) => cleanPublicText(tag))
         .filter(Boolean);
       const summary = truncate(cleanPublicText(article.summary || article.title));

@@ -76,3 +76,52 @@ test("the committed routed feed story remains on the public news page and RSS af
   assert.doesNotMatch(html, /No public release items were returned after article relevance checks/);
   assert.match(rssFromNews(compiledSite.news), /https:\/\/arxiv.org\/abs\/2410.05254/);
 });
+
+test("stored open_source tags cannot keep a title that classifyArticle excludes", () => {
+  const feed = {
+    site: "Repo Foundry",
+    generated: now.toISOString(),
+    article_count: 1,
+    articles: [{
+      title: "Open-source library lawsuit update",
+      url,
+      source: "Example",
+      date,
+      summary: "x".repeat(700),
+      tags: ["open_source", "repo_update"],
+    }],
+  };
+  assert.deepEqual(classifyArticle(feed.articles[0]).tags, []);
+  const compiled = compileRoutedNewsFeed(feed, { now });
+  assert.equal(compiled.news.length, 0);
+  assert.equal(compiled.provenance.consumedItems, 0);
+});
+
+test("stored-tag fallback keeps only classifier tags and only for a truncated summary", () => {
+  const truncated = {
+    site: "Repo Foundry",
+    generated: now.toISOString(),
+    article_count: 1,
+    articles: [{
+      title,
+      url,
+      source: "arXiv cs.LG",
+      date,
+      summary: "x".repeat(700),
+      tags: ["open_source", "repo_update", "publisher_custom"],
+    }],
+  };
+  const kept = compileRoutedNewsFeed(truncated, { now });
+  assert.equal(kept.news.length, 1);
+  assert.deepEqual(kept.news[0].tags, ["open_source", "repo_update"]);
+
+  const untruncated = {
+    ...truncated,
+    articles: [{
+      ...truncated.articles[0],
+      summary: "Short stored summary without the classifying words.",
+    }],
+  };
+  const dropped = compileRoutedNewsFeed(untruncated, { now });
+  assert.equal(dropped.news.length, 0);
+});
