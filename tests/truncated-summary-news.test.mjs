@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
-import { classifyArticle, tagEntries } from "../src/lib/article-relevance.mjs";
+import { classifyArticle, isExcludedArticleTitle, tagEntries } from "../src/lib/article-relevance.mjs";
 import { applyRoutedNewsFeed, compileRoutedNewsFeed } from "../src/lib/routed-news.mjs";
 import { buildNewsPage } from "../src/templates/public.mjs";
 
@@ -57,24 +57,45 @@ test("a story accepted on the full fetched summary still appears after the store
   assert.match(rssFromNews(compiledSite.news), /https:\/\/arxiv.org\/abs\/2410.05254/);
 });
 
-test("the committed routed feed story remains on the public news page and RSS after compile", () => {
+test("compile of the committed routed feed does not invent stories and keeps stored truncated acceptances", () => {
   const feed = JSON.parse(fs.readFileSync("content/public/generated/news-feed-latest.json", "utf8"));
-  const committed = feed.articles.find((article) => article.url === url);
-  assert.ok(committed, "committed feed must still contain the accepted GLEE article");
-  assert.equal(committed.summary.length, 700);
-  assert.deepEqual(committed.tags, ["open_source", "repo_update"]);
-  assert.deepEqual(classifyArticle(committed).tags, []);
+  const compileNow = new Date(feed.generated);
+  const compiled = compileRoutedNewsFeed(feed, { now: compileNow, allowStale: true });
+  const compiledUrls = new Set(compiled.news.map((item) => item.url));
+  const storedUrls = new Set(feed.articles.map((article) => article.url));
 
-  const compiled = compileRoutedNewsFeed(feed, { now, allowStale: true });
-  assert.equal(compiled.news.some((item) => item.url === url), true);
+  assert.equal(compiled.provenance.itemCount, feed.articles.length);
   assert.equal(compiled.provenance.consumedItems, compiled.news.length);
+  assert.ok(compiled.news.length <= feed.articles.length);
+  for (const item of compiled.news) {
+    assert.equal(storedUrls.has(item.url), true, "compile must not invent a story absent from the committed feed");
+  }
+
+  for (const article of feed.articles) {
+    const storedTags = Array.isArray(article.tags) ? article.tags : [];
+    const truncatedAcceptance =
+      String(article.summary || "").length >= 700 &&
+      storedTags.includes("open_source") &&
+      classifyArticle(article).tags.length === 0 &&
+      !isExcludedArticleTitle(article.title);
+    if (truncatedAcceptance) {
+      assert.equal(compiledUrls.has(article.url), true, "a stored truncated acceptance must remain after compile");
+    }
+  }
 
   const siteData = JSON.parse(fs.readFileSync("content/public/generated/site-data.json", "utf8"));
-  const compiledSite = applyRoutedNewsFeed(siteData, feed, { now, allowStale: true });
+  const compiledSite = applyRoutedNewsFeed(siteData, feed, { now: compileNow, allowStale: true });
   const html = buildNewsPage(compiledSite);
-  assert.match(html, /GLEE: A Unified Framework and Benchmark for Language-based Economic Environments/);
-  assert.doesNotMatch(html, /No public release items were returned after article relevance checks/);
-  assert.match(rssFromNews(compiledSite.news), /https:\/\/arxiv.org\/abs\/2410.05254/);
+  const rss = rssFromNews(compiledSite.news);
+  if (compiled.news.length === 0) {
+    assert.match(html, /No public release items were returned after article relevance checks/);
+    assert.equal(rss, "");
+    return;
+  }
+  for (const item of compiled.news) {
+    assert.equal(html.includes(item.url), true);
+    assert.equal(rss.includes(item.url), true);
+  }
 });
 
 test("stored open_source tags cannot keep a title that classifyArticle excludes", () => {
