@@ -143,6 +143,31 @@ test("html summaries stop at the enclosing card", () => {
   assert.equal(byUrl["https://example.com/second-item"], "Second item paragraph.");
 });
 
+test("configured Meta cards do not take the next card or section summary", () => {
+  const html = `<!DOCTYPE html><html><body>
+    <div class="_amda">
+      <a href="https://ai.meta.com/blog/first-story/">First Meta headline</a>
+      <div class="_amdj">Dec 4, 2026</div>
+    </div>
+    <div class="_amda">
+      <a href="https://ai.meta.com/blog/second-story/">Second Meta headline</a>
+      <div class="_amdj">Dec 3, 2026</div>
+      <p>Open-source library release from the next card.</p>
+    </div>
+    <p>Latest News</p>
+    </body></html>`;
+  const entries = parseHtml(html, {
+    url: "https://ai.meta.com/blog/",
+    articleLinkPattern: "^https://ai\\.meta\\.com/blog/[^/?#]+/$",
+    htmlCardClasses: ["_amda", "_amc_"],
+    htmlDateClasses: ["_amdj", "_amun"],
+    maxItems: 5,
+  });
+  const byUrl = Object.fromEntries(entries.map((entry) => [entry.url, entry.summary]));
+  assert.equal(byUrl["https://ai.meta.com/blog/first-story/"], "");
+  assert.equal(byUrl["https://ai.meta.com/blog/second-story/"], "Open-source library release from the next card.");
+});
+
 test("a source that cannot be fetched fails by name and does not write", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "routed-feed-"));
   const outputPath = path.join(dir, "news-feed-latest.json");
@@ -167,15 +192,15 @@ test("a source that cannot be fetched fails by name and does not write", async (
   assert.equal(fs.existsSync(outputPath), false);
 });
 
-test("an empty feed document is a successful fetch and a matched item is written", async () => {
+test("an unmatched dated source is a successful fetch and a matched item is written", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "routed-feed-"));
   const outputPath = path.join(dir, "news-feed-latest.json");
   pipeline(dir, [
     {
-      id: "arxiv-cs-ai",
-      name: "arXiv cs.AI",
+      id: "example-research",
+      name: "Example Research",
       adapter: "rss",
-      url: "https://export.arxiv.org/rss/cs.AI",
+      url: "https://example.com/research.xml",
       tags: ["research_paper"],
     },
     {
@@ -188,7 +213,7 @@ test("an empty feed document is a successful fetch and a matched item is written
     },
   ]);
   const bodies = {
-    "https://export.arxiv.org/rss/cs.AI": "<rss version=\"2.0\"><channel><title>cs.AI</title></channel></rss>",
+    "https://example.com/research.xml": "<rss version=\"2.0\"><channel><item><title>Unmatched research note</title><link>https://example.com/research</link><pubDate>Fri, 23 Oct 2026 16:15:50 GMT</pubDate></item></channel></rss>",
     "https://huggingface.co/blog/feed.xml": "<rss version=\"2.0\"><channel><item><title>LitPivot</title><link>https://huggingface.co/blog/allenai/litpivot</link><pubDate>Fri, 23 Oct 2026 16:15:50 GMT</pubDate><description>Open-source library release, fetched from the feed.</description></item></channel></rss>",
   };
   const result = await refreshRoutedFeed({
@@ -249,7 +274,7 @@ test('a thrown timeout uses the remaining retries', async () => {
     fetchImpl: async () => {
       calls += 1
       if (calls === 1) throw new Error('The operation was aborted due to timeout')
-      return { ok: true, status: 200, text: async () => '<rss version="2.0"><channel></channel></rss>' }
+      return { ok: true, status: 200, text: async () => '<rss version="2.0"><channel><item><title>Unmatched research note</title><link>https://example.com/research</link><pubDate>Fri, 23 Oct 2026 16:15:50 GMT</pubDate></item></channel></rss>' }
     },
   })
   assert.ok(calls >= 2)
@@ -309,9 +334,88 @@ test('one unavailable source preserves the healthy majority and reports the fail
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'routed-feed-'));
   const outputPath = path.join(dir, 'news-feed-latest.json');
   pipeline(dir, ['healthy-one', 'healthy-two', 'offline'].map(id => ({id, name:id, adapter:'rss', url:'https://example.com/'+id, tags:['open_source']})));
-  const result = await refreshRoutedFeed({pipelineDir:dir, outputPath, retries:1, fetchImpl:async url => ({ok:!url.endsWith('offline'), status:url.endsWith('offline')?404:200, text:async()=>'<rss><channel></channel></rss>'})});
+  const result = await refreshRoutedFeed({pipelineDir:dir, outputPath, retries:1, fetchImpl:async url => ({ok:!url.endsWith('offline'), status:url.endsWith('offline')?404:200, text:async()=>'<rss><channel><item><title>Unmatched research note</title><link>https://example.com/research</link><pubDate>Sun, 25 Oct 2026 21:31:16 GMT</pubDate></item></channel></rss>'})});
   assert.equal(result.wrote,true);
   assert.equal(result.failures.length,1);
   assert.match(result.failures[0],/offline/);
   assert.equal(JSON.parse(fs.readFileSync(outputPath,'utf8')).article_count,0);
+});
+
+test('zero-entry sources warn and count against the healthy majority', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'routed-feed-'));
+  pipeline(dir, ['empty-one', 'empty-two', 'healthy'].map(id => ({id, name:id, adapter:'rss', url:'https://example.com/'+id, tags:['open_source']})));
+  const result = await refreshRoutedFeed({
+    pipelineDir: dir,
+    outputPath: path.join(dir, 'feed.json'),
+    retries: 1,
+    fetchImpl: async url => ({
+      ok: true,
+      status: 200,
+      text: async () => url.endsWith('healthy')
+        ? '<rss><channel><item><title>Unmatched research note</title><link>https://example.com/recovered</link><pubDate>Sun, 25 Oct 2026 21:31:16 GMT</pubDate></item></channel></rss>'
+        : '<rss><channel></channel></rss>',
+    }),
+  });
+  assert.equal(result.wrote, false);
+  assert.equal(result.failures.length, 2);
+  assert.ok(result.failures.every(failure => failure.includes('zero dated entries')));
+});
+
+test('Repo Foundry repairs the shared source records without inventing articles', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'routed-feed-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const overrides = JSON.parse(fs.readFileSync(new URL('../scripts/repo-foundry-source-overrides.json', import.meta.url), 'utf8'));
+  const metaUrl = 'https://ai.meta.com/blog/';
+  const sources = [
+    { id: 'the-verge-ai', url: 'https://www.theverge.com/ai-artificial-intelligence', adapter: 'html' },
+    { id: 'deepmind-blog', url: 'https://deepmind.google/blog/', adapter: 'html' },
+    { id: 'meta-ai-blog', url: metaUrl, adapter: 'html', articleLinkPattern: '^https://ai\\.meta\\.com/blog/[^/?#]+/$' },
+    { id: 'arxiv-cs-ai', url: 'https://export.arxiv.org/rss/cs.AI', adapter: 'rss' },
+    { id: 'arxiv-cs-lg', url: 'https://rss.arxiv.org/rss/cs.LG', adapter: 'rss' },
+    { id: 'bens-bites', url: 'https://www.bensbites.co/', adapter: 'html' },
+  ];
+  pipeline(dir, sources.map((source) => ({ ...source, tags: ['open_source'] })));
+  const rss = '<rss><channel><item><title>Feed headline</title><link>https://example.com/story</link><pubDate>Fri, 4 Dec 2026 16:00:00 GMT</pubDate></item></channel></rss>';
+  const quiet = '<rss version="2.0"><channel><title>arXiv updates</title><pubDate>Tue, 29 Dec 2026 00:00:00 -0500</pubDate><skipDays><day>Saturday</day><day>Sunday</day></skipDays></channel></rss>';
+  const atom = (id) => `<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Open-source library release ${id}</title>
+    <link rel="alternate" href="https://example.com/${id}"/><published>2026-12-28T21:30:00Z</published>
+    <summary>Open-source library release from the source feed.</summary></entry></feed>`;
+  const responses = new Map([
+    [overrides['the-verge-ai'].url, rss.replace('/story', '/verge')],
+    [overrides['deepmind-blog'].url, rss.replace('/story', '/deepmind')],
+    [metaUrl, `<html><body>
+      <div class="_amda _amdi"><div class="_amdc">
+        <div class="_amdj">Open Source</div>
+        <div class="_amde"><a href="/blog/release/">Meta release headline</a></div>
+        <div class="_amdj">Dec 4, 2026</div>
+      </div></div>
+      <div class="_amda"><a href="/blog/undated/">Undated Meta headline</a></div>
+      <div class="_amc_">
+        <a href="/blog/featured/">Featured Meta headline</a>
+        <div class="_amun">December 1, 2026</div>
+      </div>
+      </body></html>`],
+    [overrides['arxiv-cs-ai'].url, quiet],
+    [overrides['arxiv-cs-ai'].emptyRssFallbackUrl, atom('arxiv-cs-ai')],
+    [overrides['arxiv-cs-lg'].url, quiet],
+    [overrides['arxiv-cs-lg'].emptyRssFallbackUrl, atom('arxiv-cs-lg')],
+    [overrides['bens-bites'].url, rss.replace('/story', '/bens-bites')],
+  ]);
+  const result = await refreshRoutedFeed({
+    pipelineDir: dir,
+    now: new Date('2026-12-29T14:00:00Z'),
+    write: false,
+    retries: 1,
+    fetchImpl: async (url) => {
+      assert.ok(responses.has(url), `unexpected source URL: ${url}`);
+      return { ok: true, text: async () => responses.get(url) };
+    },
+  });
+  assert.deepEqual(result.failures, []);
+  assert.equal(result.coverage.status, 'healthy');
+  assert.equal(result.preFilterCount, 7);
+  assert.deepEqual(result.feed.articles.map((item) => item.url).sort(), [
+    'https://example.com/arxiv-cs-ai',
+    'https://example.com/arxiv-cs-lg',
+  ]);
 });
