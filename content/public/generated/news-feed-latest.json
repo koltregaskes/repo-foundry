@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T13:03:49.617Z",
+  "generated": "2027-01-01T13:38:02.616Z",
   "site": "Repo Foundry",
   "acquisition": {
     "status": "healthy",
@@ -12,138 +12,115 @@
         "name": "TechCrunch AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-31T13:03:49.617Z",
-        "lastSuccessAt": "2026-12-31T13:03:49.617Z"
+        "attemptedAt": "2027-01-01T13:38:02.616Z",
+        "lastSuccessAt": "2027-01-01T13:38:02.616Z"
       },
       {
         "id": "the-verge-ai",
         "name": "The Verge AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-31T13:03:49.617Z",
-        "lastSuccessAt": "2026-12-31T13:03:49.617Z"
+        "attemptedAt": "2027-01-01T13:38:02.616Z",
+        "lastSuccessAt": "2027-01-01T13:38:02.616Z"
       },
       {
         "id": "ars-technica-ai",
         "name": "Ars Technica AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-31T13:03:49.617Z",
-        "lastSuccessAt": "2026-12-31T13:03:49.617Z"
+        "attemptedAt": "2027-01-01T13:38:02.616Z",
+        "lastSuccessAt": "2027-01-01T13:38:02.616Z"
       },
       {
         "id": "anthropic-news",
         "name": "Anthropic News",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-31T13:03:49.617Z",
-        "lastSuccessAt": "2026-12-31T13:03:49.617Z"
+        "attemptedAt": "2027-01-01T13:38:02.616Z",
+        "lastSuccessAt": "2027-01-01T13:38:02.616Z"
       },
       {
         "id": "deepmind-blog",
         "name": "Google DeepMind Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-31T13:03:49.617Z",
-        "lastSuccessAt": "2026-12-31T13:03:49.617Z"
+        "attemptedAt": "2027-01-01T13:38:02.616Z",
+        "lastSuccessAt": "2027-01-01T13:38:02.616Z"
       },
       {
         "id": "meta-ai-blog",
         "name": "Meta AI Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-31T13:03:49.617Z",
-        "lastSuccessAt": "2026-12-31T13:03:49.617Z"
+        "attemptedAt": "2027-01-01T13:38:02.616Z",
+        "lastSuccessAt": "2027-01-01T13:38:02.616Z"
       },
       {
         "id": "hugging-face-blog",
         "name": "Hugging Face Blog",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-31T13:03:49.617Z",
-        "lastSuccessAt": "2026-12-31T13:03:49.617Z"
+        "attemptedAt": "2027-01-01T13:38:02.616Z",
+        "lastSuccessAt": "2027-01-01T13:38:02.616Z"
       },
       {
         "id": "huggingnews",
         "name": "HuggingNews",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-31T13:03:49.617Z",
-        "lastSuccessAt": "2026-12-31T13:03:49.617Z"
+        "attemptedAt": "2027-01-01T13:38:02.616Z",
+        "lastSuccessAt": "2027-01-01T13:38:02.616Z"
       },
       {
         "id": "mit-technology-review-ai",
         "name": "MIT Technology Review AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-31T13:03:49.617Z",
-        "lastSuccessAt": "2026-12-31T13:03:49.617Z"
+        "attemptedAt": "2027-01-01T13:38:02.616Z",
+        "lastSuccessAt": "2027-01-01T13:38:02.616Z"
       },
       {
         "id": "arxiv-cs-ai",
         "name": "arXiv cs.AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-31T13:03:49.617Z",
-        "lastSuccessAt": "2026-12-31T13:03:49.617Z"
+        "attemptedAt": "2027-01-01T13:38:02.616Z",
+        "lastSuccessAt": "2027-01-01T13:38:02.616Z"
       },
       {
         "id": "arxiv-cs-lg",
         "name": "arXiv cs.LG",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-31T13:03:49.617Z",
-        "lastSuccessAt": "2026-12-31T13:03:49.617Z"
+        "attemptedAt": "2027-01-01T13:38:02.616Z",
+        "lastSuccessAt": "2027-01-01T13:38:02.616Z"
       },
       {
         "id": "venturebeat-ai",
         "name": "VentureBeat AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-31T13:03:49.617Z",
-        "lastSuccessAt": "2026-12-31T13:03:49.617Z"
+        "attemptedAt": "2027-01-01T13:38:02.616Z",
+        "lastSuccessAt": "2027-01-01T13:38:02.616Z"
       },
       {
         "id": "digg-ai",
         "name": "Digg AI",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-31T13:03:49.617Z",
-        "lastSuccessAt": "2026-12-31T13:03:49.617Z"
+        "attemptedAt": "2027-01-01T13:38:02.616Z",
+        "lastSuccessAt": "2027-01-01T13:38:02.616Z"
       },
       {
         "id": "bens-bites",
         "name": "Ben's Bites",
         "required": false,
         "outcome": "success",
-        "attemptedAt": "2026-12-31T13:03:49.617Z",
-        "lastSuccessAt": "2026-12-31T13:03:49.617Z"
+        "attemptedAt": "2027-01-01T13:38:02.616Z",
+        "lastSuccessAt": "2027-01-01T13:38:02.616Z"
       }
     ]
   },
-  "article_count": 1,
-  "articles": [
-    {
-      "title": "Kimi K2.5: Visual Agentic Intelligence",
-      "url": "https://arxiv.org/abs/2602.02276",
-      "source": "arXiv cs.LG",
-      "tags": [
-        "open_source",
-        "repo_update"
-      ],
-      "matching_tags": [
-        "repo_update",
-        "open_source"
-      ],
-      "importance": 0.7,
-      "date": "2026-12-31T05:00:00.000Z",
-      "summary": "arXiv:2602.02276v3 Announce Type: replace-cross Abstract: We introduce Kimi K2.5, an open-source multimodal agentic model designed to advance general agentic intelligence. K2.5 emphasizes the joint optimization of text and vision so that two modalities enhance each other. This includes a series of techniques such as joint text-vision pre-training, zero-vision SFT, and joint text-vision reinforcement learning. Building on this multimodal foundation, K2.5 introduces Agent Swarm, a self-directed parallel agent orchestration framework that dynamically decomposes complex tasks into heterogeneous sub-problems and executes them concurrently. Extensive evaluations show that Kimi K2.5 achieves state-",
-      "category": "research-feed",
-      "metadata": [
-        "cs.CL",
-        "cs.AI",
-        "cs.LG"
-      ]
-    }
-  ]
+  "article_count": 0,
+  "articles": []
 }
