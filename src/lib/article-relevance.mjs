@@ -1,11 +1,15 @@
 // Adapted from StackScout fix/source-tagging. Publisher tags are never evidence.
 // Fixed editorial rule weights are independent of a site's acceptance threshold.
+export function isExcludedArticleTitle(title) {
+  const value=String(title || '').toLowerCase();
+  return /\b(?:without (?:any )?|no (?:new )?)(?:updates?|releases?)\b/.test(value)
+    || /\b(?:advertis(?:ing|ement)|ad campaign|court[ -]ruling|court rules|lawsuit|office[ -]opening|opens? (?:an? |new )?office|funding|valuation|acquisition|ceo|layoffs?)\b/.test(value);
+}
 export function classifyArticle(entry) {
   const title=String(entry.title || '').toLowerCase();
   const metadata=[...(entry.metadata || []), ...(entry.articleTags || [])].filter(x=>typeof x==='string').join(' ');
   const text=`${title} ${entry.summary || ''} ${metadata}`.toLowerCase();
-  if (/\b(?:without (?:any )?|no (?:new )?)(?:updates?|releases?)\b/.test(title)) return {tags:[],importance:0};
-  if (/\b(?:advertis(?:ing|ement)|ad campaign|court[ -]ruling|court rules|lawsuit|office[ -]opening|opens? (?:an? |new )?office|funding|valuation|acquisition|ceo|layoffs?)\b/.test(title)) return {tags:[],importance:0};
+  if (isExcludedArticleTitle(entry.title)) return {tags:[],importance:0};
   let releaseURL=false;
   try {const url=new URL(entry.url);releaseURL=['github.com','gitlab.com','codeberg.org'].includes(url.hostname) && /^\/[^/]+\/[^/]+\/(?:-\/)?releases?(?:\/|$)/.test(url.pathname);} catch {}
   const open=/\bopen[ -]source\b|\bopen_source\b/.test(text);
