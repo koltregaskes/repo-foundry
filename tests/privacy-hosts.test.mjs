@@ -28,7 +28,8 @@ test('real built output has declared hosts and privacy links',async()=>{
  }
  const result=await inspectPrivacyHosts('dist/public');assert.deepEqual(result.errors,[]);assert.equal(result.resourceHosts,0);
  const notice=await fs.readFile('dist/public/privacy/index.html','utf8');
- for(const word of ['GitHub Pages','Cloudflare','proposal only','self-hosted','GitHub avatars','foundry.skin','foundry.accent','no service worker','not active','UK GDPR','ICO','2026-12-21','contact@elusionworks.com'])assert.ok(notice.includes(word),word);
+ for(const word of ['GitHub Pages','Cloudflare','proposal only','self-hosted','GitHub avatars','foundry.skin','chosen skin','no service worker','not active','UK GDPR','ICO','2026-12-21','contact@elusionworks.com'])assert.ok(notice.includes(word),word);
+ assert.doesNotMatch(notice,/foundry\.accent/);
  for(const file of ['sitemap.xml','llms.txt'])assert.match(await fs.readFile('dist/public/'+file,'utf8'),/\/privacy\//);
  assert.match(await fs.readFile('dist/public/sitemap.xml','utf8'),/<loc>https:\/\/koltregaskes.github.io\/repo-foundry\/privacy\/<\/loc><lastmod>2026-12-21<\/lastmod>/);
  for(const file of ['shell.js','public-app.js'])assert.doesNotMatch(await fs.readFile('dist/public/assets/'+file,'utf8'),/serviceWorker|caches\.(?:keys|delete)|sendBeacon|\bfetch\s*\(/);

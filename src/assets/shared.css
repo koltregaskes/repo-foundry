@@ -178,7 +178,6 @@ p {
 .site-header__actions,
 .foundry-controls,
 .skin-toggle,
-.accent-picker,
 .hub-utility,
 .action-row,
 .tag-row,
@@ -266,8 +265,7 @@ p {
   gap: var(--space-2);
 }
 
-.skin-toggle,
-.accent-picker {
+.skin-toggle {
   min-height: 38px;
   gap: 0;
   padding: var(--space-1);
@@ -294,46 +292,6 @@ p {
   background: var(--accent);
   color: var(--accent-ink);
   box-shadow: var(--shadow-glow);
-}
-
-.accent-picker {
-  gap: var(--space-2);
-  padding-inline: var(--space-2);
-}
-
-.accent-picker__dot {
-  width: 22px;
-  height: 22px;
-  border: 1px solid transparent;
-  border-radius: var(--r-pill);
-  background: var(--accent);
-  transition: transform var(--t-quick) var(--ease-out), box-shadow var(--t-quick) var(--ease-out), border-color var(--t-quick) var(--ease-out), background var(--t-quick) var(--ease-out), color var(--t-quick) var(--ease-out);
-}
-
-.accent-picker__dot--magenta {
-  background: var(--swatch-magenta);
-}
-
-.accent-picker__dot--blue {
-  background: var(--swatch-blue);
-}
-
-.accent-picker__dot--green {
-  background: var(--swatch-green);
-}
-
-.accent-picker__dot--amber {
-  background: var(--swatch-amber);
-}
-
-.accent-picker__dot--violet {
-  background: var(--swatch-violet);
-}
-
-.accent-picker__dot[aria-pressed="true"] {
-  transform: scale(1.05);
-  border-color: var(--ink);
-  box-shadow: 0 0 12px currentColor;
 }
 
 .site-header__hero {
@@ -1584,17 +1542,12 @@ body.has-motion [data-reveal].is-visible {
 
   .site-header__actions,
   .foundry-controls,
-  .skin-toggle,
-  .accent-picker {
+  .skin-toggle {
     width: 100%;
   }
 
   .skin-toggle button {
     flex: 1;
-  }
-
-  .accent-picker {
-    justify-content: space-between;
   }
 
   .site-header__hero {
