@@ -366,7 +366,9 @@ function parseHuggingNews(body, source) {
 
 function capEntries(entries, maxItems) {
   const dated = entries.filter((entry) => entry.date)
-  dated.sort((left, right) => right.date.localeCompare(left.date) || left.url.localeCompare(right.url))
+  // Keep source order when dates tie. A URL sort would otherwise keep the
+  // lowest arXiv identifiers, which are often older replacement papers.
+  dated.sort((left, right) => right.date.localeCompare(left.date))
   const limit = Number(maxItems) > 0 ? Number(maxItems) : 40
   return dated.slice(0, limit)
 }

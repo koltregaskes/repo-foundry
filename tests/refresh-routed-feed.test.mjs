@@ -27,6 +27,47 @@ function pipeline(dir, sources) {
   fs.writeFileSync(path.join(dir, "config", "sources.json"), JSON.stringify({ sources }));
 }
 
+test("rss caps keep source order when every item shares one date", () => {
+  const rss = `<?xml version="1.0"?><rss version="2.0"><channel>
+    <item><title>Newest announcement one</title><link>https://arxiv.org/abs/2612.45397</link><pubDate>Wed, 30 Dec 2026 00:00:00 -0500</pubDate><description>First feed item.</description></item>
+    <item><title>Newest announcement two</title><link>https://arxiv.org/abs/2612.45398</link><pubDate>Wed, 30 Dec 2026 00:00:00 -0500</pubDate><description>Second feed item.</description></item>
+    <item><title>Older replacement paper</title><link>https://arxiv.org/abs/1911.08068</link><pubDate>Wed, 30 Dec 2026 00:00:00 -0500</pubDate><description>Replacement listed later.</description></item>
+    </channel></rss>`;
+  const entries = parseRss(rss, { maxItems: 2 });
+  assert.deepEqual(entries.map((entry) => entry.url), [
+    "https://arxiv.org/abs/2612.45397",
+    "https://arxiv.org/abs/2612.45398",
+  ]);
+});
+
+test("a same-date arXiv window still classifies a matching feed item", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "routed-feed-"));
+  const outputPath = path.join(dir, "news-feed-latest.json");
+  pipeline(dir, [{
+    id: "arxiv-cs-lg",
+    name: "arXiv cs.LG",
+    adapter: "rss",
+    url: "https://rss.arxiv.org/rss/cs.LG",
+    tags: ["research_paper"],
+    maxItems: 1,
+  }]);
+  const rss = `<?xml version="1.0"?><rss version="2.0"><channel>
+    <item><title>Moodist GPU collectives</title><link>https://arxiv.org/abs/2612.45769</link><pubDate>Wed, 30 Dec 2026 00:00:00 -0500</pubDate><description>We release an open-source library and changelog for compiled plans.</description></item>
+    <item><title>Older replacement paper</title><link>https://arxiv.org/abs/1911.08068</link><pubDate>Wed, 30 Dec 2026 00:00:00 -0500</pubDate><description>Sparse representation notes.</description></item>
+    </channel></rss>`;
+  const result = await refreshRoutedFeed({
+    pipelineDir: dir,
+    outputPath,
+    now: new Date("2026-12-30T14:16:45.152Z"),
+    retries: 1,
+    fetchImpl: async () => ({ ok: true, status: 200, text: async () => rss }),
+  });
+  assert.equal(result.wrote, true);
+  assert.equal(result.feed.article_count, 1);
+  assert.equal(result.feed.articles[0].url, "https://arxiv.org/abs/2612.45769");
+  assert.deepEqual(result.feed.articles[0].matching_tags, ["open_source"]);
+});
+
 test("rss entries keep the source tags and the site filter", () => {
   const rss = `<?xml version="1.0"?><rss version="2.0"><channel>
     <item><title>Open model release</title><link>https://example.com/model</link><pubDate>Sat, 24 Oct 2026 16:15:50 GMT</pubDate><description>Fetched summary.</description></item>
